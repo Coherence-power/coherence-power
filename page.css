@@ -169,6 +169,8 @@ body.dark .band::before { display: none; }
 .scene--close .pay { color: var(--color-store); font-size: var(--text-section); max-width: 15ch; }
 .scene--intro .basis { font-size: var(--text-md); max-width: 60ch; }
 .scene--intro .basis a { color: var(--color-band-ink); }
+/* desktop: text in the first five of twelve columns, the plot in the other seven (how.html reads the same split) */
+@media (min-width: 45rem) { .scene__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gap-columns); } .scene__in > * { grid-column: 1; min-width: 0; overflow-wrap: break-word; } }
 body.dark .foot { position: relative; z-index: 1; background: var(--color-bed); border-color: var(--color-band-rule); color: var(--color-band-ink-2); }
 body.dark .foot__row { color: var(--color-band-ink-2); }
 

@@ -101,8 +101,12 @@
       const ease = (a, b, v) => { const k = Math.max(0, Math.min(1, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
       const paint = () => {
         const phone = W < 720, gutter = phone ? 16 : 64;
-        const X0 = phone ? gutter : W * 0.54, X1 = W - gutter;
-        const Y0 = phone ? 112 : H * 0.18, Y1 = phone ? Y0 + Math.min(H * 0.26, 240) : H * 0.82;
+        // desktop: the plot fills the container's last seven of twelve columns, the same split as the text
+        const box = document.querySelector('.scene__in').getBoundingClientRect(), pad = parseFloat(getComputedStyle(document.querySelector('.scene__in')).paddingLeft) || gutter;
+        const inL = box.left + pad, inW = box.width - 2 * pad, gap = 32;
+        const X0 = phone ? gutter : inL + ((inW - gap) * 5) / 12 + gap + 24, X1 = phone ? W - gutter : inL + inW;
+        const tall = Math.min(H * 0.64, (X1 - X0) * 0.8);
+        const Y0 = phone ? 112 : (H - tall) / 2 + 12, Y1 = phone ? Y0 + Math.min(H * 0.26, 240) : Y0 + tall;
         const px = (x) => X0 + x * (X1 - X0), py = (v) => Y1 - v * (Y1 - Y0);
         const design = ease(0.15, 1.1, u), deploy = ease(1.05, 1.9, u), close = ease(2.1, 2.9, u);
         // the close: the same day as the home page, grid draw without flexibility (baseline) and with it (the policy)
