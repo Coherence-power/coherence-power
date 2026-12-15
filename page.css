@@ -9,7 +9,6 @@
 /* Hallmark · waive 78 · on team.html the names are h2 under the page title and set at item-title size · each name is a list item, not a section head */
 /* Hallmark · dismissed 40 · the disabled button is a non-interactive state, exempt from text contrast, and still differs in fill, ink and cursor */
 /* Hallmark · founder's call 62 · the founder asked for each bio to stay hidden until its card is opened · with scripting off every bio shows under its name */
-/* Hallmark · waive 81 · Ben Mucsi's photo is on its way from the founder · his initials hold the slot */
 @import url("./fonts.css");
 @import url("./tokens.css");
 @import url("./base.css");
