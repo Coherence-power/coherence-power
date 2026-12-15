@@ -27,17 +27,19 @@
   </header>
   <div class="container page-head">
     <h1>Who we are</h1>
-    <p class="page-lead">We are scientists and engineers who have spent over a decade trying to make clean energy and water reliable and affordable. Now we’re taking that technology and know‑how out of the lab.</p>
+    <p class="page-lead">We are scientists and engineers who have spent over a decade developing solutions for affordable and reliable clean energy and water. Now we’re taking that technology and know‑how out of the lab.</p>
   </div>
 </div>
 
 <main class="section">
   <div class="container">
-    <ul class="cards">
+    <section class="group" aria-labelledby="g-founders">
+      <h2 id="g-founders">Founders</h2>
+      <ul class="cards">
       <li class="card">
         <div class="card__photo portrait" data-slot><img src="assets/team/akshay-rao.jpg" alt="Akshay Rao" width="320" height="320"><span aria-hidden="true">AR</span></div>
         <div class="card__row">
-          <h2><button class="card__btn" type="button" aria-expanded="false" aria-controls="bio-ar">Dr. Akshay Rao</button></h2>
+          <h3><button class="card__btn" type="button" aria-expanded="false" aria-controls="bio-ar">Dr. Akshay Rao</button></h3>
           <a class="card__in" href="https://www.linkedin.com/in/akshayrao53/" aria-label="Akshay Rao on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13.5c0-2 1.2-3.5 3-3.5s3 1.2 3 3.5V17"/></svg></a>
         </div>
         <p class="card__bio" id="bio-ar">Stanford PhD in process engineering. Wrote his thesis on algorithms to value and design for flexibility in heavy industry. Spent the past eight years building energy flexibility scheduling tools in the lab and pilot settings.</p>
@@ -45,7 +47,7 @@
       <li class="card">
         <div class="card__photo portrait" data-slot><img src="assets/team/ben-mucsi.jpg" alt="Ben Mucsi" width="320" height="320"><span aria-hidden="true">BM</span></div>
         <div class="card__row">
-          <h2><button class="card__btn" type="button" aria-expanded="false" aria-controls="bio-bm">Ben Mucsi</button></h2>
+          <h3><button class="card__btn" type="button" aria-expanded="false" aria-controls="bio-bm">Ben Mucsi</button></h3>
           <a class="card__in" href="https://www.linkedin.com/in/ben-mucsi/" aria-label="Ben Mucsi on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13.5c0-2 1.2-3.5 3-3.5s3 1.2 3 3.5V17"/></svg></a>
         </div>
         <p class="card__bio" id="bio-bm">Grid engineer turned consultant; championed industrial flexibility solutions around the world.</p>
@@ -53,12 +55,13 @@
       <li class="card">
         <div class="card__photo portrait" data-slot><img src="assets/team/meagan-mauter.jpg" alt="Meagan Mauter" width="320" height="320"><span aria-hidden="true">MM</span></div>
         <div class="card__row">
-          <h2><button class="card__btn" type="button" aria-expanded="false" aria-controls="bio-mm">Prof. Meagan Mauter</button></h2>
+          <h3><button class="card__btn" type="button" aria-expanded="false" aria-controls="bio-mm">Dr. Meagan Mauter</button></h3>
           <a class="card__in" href="https://www.linkedin.com/in/meaganmauter/" aria-label="Meagan Mauter on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13.5c0-2 1.2-3.5 3-3.5s3 1.2 3 3.5V17"/></svg></a>
         </div>
-        <p class="card__bio" id="bio-mm">Stanford professor, founder, and director of the $235‑million DOE Energy-Water Research Hub NAWI. Spent the last 15 years developing and piloting energy-efficient and cost-competitive solutions in the process industry.</p>
+        <p class="card__bio" id="bio-mm">Stanford professor, founder, and director of the $235M DOE research hub for clean energy and water. Spent the last 15 years developing and piloting energy-efficient and cost-competitive solutions in the process industry.</p>
       </li>
     </ul>
+    </section>
   </div>
 </main>
 
@@ -94,17 +97,18 @@
     set(1);
   }
   // who we are: a card opens forward to show its description; one open at a time
-  const cards = document.querySelector('.cards');
-  if (cards) {
-    cards.classList.add('is-live');
+  const btns = [...document.querySelectorAll('.card__btn')];
+  if (btns.length) {
+    document.querySelectorAll('.cards').forEach((c) => c.classList.add('is-live'));
     const close = (b) => { b.setAttribute('aria-expanded', 'false'); b.closest('.card').classList.remove('is-open'); };
-    cards.querySelectorAll('.card__btn').forEach((b) => b.addEventListener('click', () => {
+    const opened = () => btns.filter((b) => b.getAttribute('aria-expanded') === 'true');
+    btns.forEach((b) => b.addEventListener('click', () => {
       const open = b.getAttribute('aria-expanded') !== 'true';
-      cards.querySelectorAll('.card__btn[aria-expanded="true"]').forEach(close);
+      opened().forEach(close);
       if (open) { b.setAttribute('aria-expanded', 'true'); b.closest('.card').classList.add('is-open'); }
     }));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cards.querySelectorAll('.card__btn[aria-expanded="true"]').forEach((b) => { close(b); b.focus(); }); });
-    document.addEventListener('click', (e) => { if (!e.target.closest('.card')) cards.querySelectorAll('.card__btn[aria-expanded="true"]').forEach(close); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') opened().forEach((b) => { close(b); b.focus(); }); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.card')) opened().forEach(close); });
   }
   // a photo that is not there yet leaves the initials showing
   document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
