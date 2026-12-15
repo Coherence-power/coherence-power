@@ -15,11 +15,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  # build and deploy are separate jobs: deploy-pages in the same job as the upload
+  # sometimes finds 0 artifacts (the listing lags the upload) and fails the run
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Inject Formspree form ID
@@ -35,5 +34,13 @@ jobs:
         with:
           # Only the landing page is published. archive/ and docs/ stay in the repo but are never served.
           path: _dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
