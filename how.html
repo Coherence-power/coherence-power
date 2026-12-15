@@ -65,15 +65,16 @@
     <script>
     {
       // One operating policy, drawn once and carried through every step:
-      // a dashed sketch with wide uncertainty, then tuned to arriving data, then live with a playhead and fresh readings.
+      // a dashed sketch with wide uncertainty; engineered into shape (no field data yet);
+      // then live, where readings appear as the playhead sweeps and the band collapses behind it.
       const cv = document.querySelector('.morph'), cx = cv.getContext('2d');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
       const ink = css('--color-band-ink'), teal = css('--color-store'), sun = css('--color-sun'), rule = css('--color-band-rule');
-      const first = (x) => 0.5 + 0.22 * Math.sin(2 * Math.PI * (x - 0.15));                // the first sketch
-      const tuned = (x) => first(x) + 0.09 * Math.sin(6 * Math.PI * x + 0.6) - 0.05 * Math.sin(10 * Math.PI * x); // what the data shows
-      const SAMPLES = Array.from({ length: 18 }, (_, i) => { const x = (i + 0.5) / 18; return { x, y: tuned(x) + 0.03 * Math.sin(i * 7.3) }; });
-      let W = 0, H = 0, t = 0, u = 0, target = 0, prev = 0, last = 0, live = [];
+      const first = (x) => 0.5 + 0.22 * Math.sin(2 * Math.PI * (x - 0.15));                                        // the first sketch
+      const designed = (x) => first(x) + 0.09 * Math.sin(6 * Math.PI * x + 0.6) - 0.05 * Math.sin(10 * Math.PI * x); // after engineering
+      const observed = (x) => designed(x) + 0.035 * Math.sin(14 * Math.PI * x + 1.1);                                // what operations show
+      let W = 0, H = 0, t = 0, u = 0, target = 0, prev = 0, last = 0, live = [], runStart = null, reached = 0;
       const size = () => { const r = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0); };
       const scenes = [...document.querySelectorAll('.scene')];
       const stage = () => { // 0 at the first step, 1 at the second, 2 at the third and after
@@ -83,50 +84,50 @@
       };
       const ease = (a, b, v) => { const k = Math.max(0, Math.min(1, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
       const paint = () => {
-        const phone = W < 720;
-        const X0 = phone ? W * 0.06 : W * 0.54, X1 = phone ? W * 0.94 : W * 0.94;
-        const Y0 = phone ? H * 0.07 : H * 0.18, Y1 = phone ? H * 0.27 : H * 0.82;
+        const phone = W < 720, gutter = phone ? 16 : 64;
+        const X0 = phone ? gutter : W * 0.54, X1 = W - gutter;
+        const Y0 = phone ? 112 : H * 0.18, Y1 = phone ? Y0 + Math.min(H * 0.26, 240) : H * 0.82;
         const px = (x) => X0 + x * (X1 - X0), py = (v) => Y1 - v * (Y1 - Y0);
-        const tune = ease(0.15, 1.1, u), deploy = ease(1.05, 1.9, u);
-        const drift = deploy * 0.015 * Math.sin(t * 0.7);                       // live readings keep nudging it
-        const curve = (x) => first(x) + (tuned(x) - first(x)) * tune + drift * Math.sin(4 * Math.PI * x + t * 0.3);
-        const band = 0.2 * (1 - tune) + 0.03;
+        const design = ease(0.15, 1.1, u), deploy = ease(1.05, 1.9, u);
+        // live sweep: starts when operations begin, resets if the reader scrolls back
+        if (deploy > 0.5 && runStart === null) { runStart = t; reached = 0; live = []; }
+        if (deploy < 0.05) { runStart = null; reached = 0; live = []; }
+        const head = runStart === null ? 0 : ((t - runStart) * 0.11) % 1;
+        if (runStart !== null) reached = Math.max(reached, t - runStart >= 1 / 0.11 ? 1 : head);
+        const learnedAt = (x) => (runStart === null ? 0 : x <= reached ? 1 : 0) * deploy;
+        const curve = (x) => { const d = first(x) + (designed(x) - first(x)) * design; return d + (observed(x) - designed(x)) * learnedAt(x); };
+        const bandAt = (x) => { const b = 0.24 - 0.15 * design; // model: wide; design: narrower; operations collapse it below return b + (0.02 - b) * learnedAt(x); };
         cx.clearRect(0, 0, W, H);
         // engineering paper
         cx.globalAlpha = 1; cx.strokeStyle = rule; cx.lineWidth = 1; cx.beginPath();
         for (let i = 0; i <= 8; i++) { const x = px(i / 8); cx.moveTo(x, Y0); cx.lineTo(x, Y1); }
         for (let j = 0; j <= 4; j++) { const y = Y0 + (j / 4) * (Y1 - Y0); cx.moveTo(X0, y); cx.lineTo(X1, y); }
         cx.stroke();
-        // uncertainty band
+        // uncertainty band, collapsing behind the playhead once live
+        cx.save(); cx.beginPath(); cx.rect(X0, Y0, X1 - X0, Y1 - Y0); cx.clip();
         cx.beginPath();
-        for (let i = 0; i <= 120; i++) { const x = i / 120; cx[i ? 'lineTo' : 'moveTo'](px(x), py(curve(x) + band)); }
-        for (let i = 120; i >= 0; i--) { const x = i / 120; cx.lineTo(px(x), py(curve(x) - band)); }
+        for (let i = 0; i <= 160; i++) { const x = i / 160; cx[i ? 'lineTo' : 'moveTo'](px(x), py(curve(x) + bandAt(x))); }
+        for (let i = 160; i >= 0; i--) { const x = i / 160; cx.lineTo(px(x), py(curve(x) - bandAt(x))); }
         cx.closePath(); cx.fillStyle = teal; cx.globalAlpha = 0.1; cx.fill();
-        // data arriving while engineering, then fresh readings at the playhead once live
-        const shown = Math.round(tune * SAMPLES.length);
-        cx.fillStyle = sun;
-        SAMPLES.slice(0, shown).forEach((p, i) => { cx.globalAlpha = 0.9 * (1 - deploy * 0.6); cx.beginPath(); cx.arc(px(p.x), py(p.y), 3, 0, 6.29); cx.fill(); });
-        const head = (t * 0.05) % 1;
-        if (deploy > 0.05) {
-          if (!live.length || Math.abs(live[live.length - 1].x - head) > 0.06) live.push({ x: head, y: curve(head) + 0.025 * Math.sin(head * 40), at: t });
-          live = live.filter((p) => t - p.at < 14);
-          live.forEach((p) => { cx.globalAlpha = deploy * Math.max(0, 1 - (t - p.at) / 14); cx.beginPath(); cx.arc(px(p.x), py(p.y), 3, 0, 6.29); cx.fill(); });
+        cx.restore();
+        // field readings, only once operating: dropped where the playhead passes
+        if (runStart !== null) {
+          if (!live.length || Math.abs(live[live.length - 1].x - head) > 0.045) live.push({ x: head, y: observed(head) + 0.02 * Math.sin(head * 53 + t), at: t });
+          live = live.filter((p) => t - p.at < 12);
+          cx.fillStyle = sun;
+          live.forEach((p) => { cx.globalAlpha = deploy * Math.max(0, 1 - (t - p.at) / 12); cx.beginPath(); cx.arc(px(p.x), py(p.y), 3, 0, 6.29); cx.fill(); });
         }
-        // the policy itself: dashed while it is a sketch, solid once tuned
+        // the policy: dashed while it is a sketch, solid once engineered
         cx.globalAlpha = 1; cx.strokeStyle = teal; cx.lineWidth = 2.5; cx.lineJoin = 'round';
-        cx.setLineDash(tune < 0.98 ? [10 * (1 - tune) + 1, 8 * (1 - tune)] : []);
+        cx.setLineDash(design < 0.98 ? [10 * (1 - design) + 1, 8 * (1 - design)] : []);
         cx.beginPath();
         for (let i = 0; i <= 160; i++) { const x = i / 160; cx[i ? 'lineTo' : 'moveTo'](px(x), py(curve(x))); }
         cx.stroke(); cx.setLineDash([]);
-        // live: the stretch already run is brighter, with a playhead
-        if (deploy > 0.05) {
-          cx.globalAlpha = deploy; cx.strokeStyle = ink; cx.lineWidth = 2.5; cx.beginPath();
-          for (let i = 0; i <= Math.floor(head * 160); i++) { const x = i / 160; cx[i ? 'lineTo' : 'moveTo'](px(x), py(curve(x))); }
-          cx.stroke();
-          cx.globalAlpha = deploy * 0.5; cx.strokeStyle = ink; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(px(head), Y0); cx.lineTo(px(head), Y1); cx.stroke();
+        if (runStart !== null) {
+          cx.globalAlpha = deploy * 0.6; cx.strokeStyle = ink; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(px(head), Y0); cx.lineTo(px(head), Y1); cx.stroke();
         }
-        cx.globalAlpha = 0.85; cx.fillStyle = ink; cx.font = '500 13px Figtree, sans-serif';
-        cx.fillText('Your operating policy', X0, Y0 - 12);
+        cx.globalAlpha = 0.85; cx.fillStyle = ink; cx.font = '500 13px Figtree, sans-serif'; cx.textBaseline = 'bottom';
+        cx.fillText('Your operating policy', X0, Y0 - 8);
         cx.globalAlpha = 1;
       };
       const loop = (now) => {
@@ -140,6 +141,7 @@
       addEventListener('scroll', onScroll, { passive: true });
       addEventListener('resize', () => { size(); paint(); }, { passive: true });
       if (!reduce) requestAnimationFrame(loop);
+      else { t = 1 / 0.11 + 1; } // reduced motion: operations show the finished sweep
     }
     </script>
 </main>

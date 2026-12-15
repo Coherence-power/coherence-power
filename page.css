@@ -146,6 +146,7 @@ body.dark .band::before { display: none; }
 .scene__icon svg { width: 48px; height: 48px; fill: none; stroke: var(--color-store); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .chip { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); font-size: var(--text-sm); }
 .chip svg { width: 14px; height: 14px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 45rem) { .scene { align-content: end; padding-bottom: 10svh; } .scene--intro { min-height: 100svh; } }
 .scene--close .pay { color: var(--color-store); font-size: var(--text-section); max-width: 22ch; }
 .scene--intro .basis { font-size: var(--text-md); max-width: 60ch; }
 .scene--intro .basis a { color: var(--color-band-ink); }
