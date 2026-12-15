@@ -17,7 +17,7 @@
   --color-band: oklch(16.5% 0.012 235); --color-dawn: oklch(58% 0.12 58 / 0.55); --color-contour: oklch(82% 0.02 225); --net-line: #3d6f6a; --net-ground: #14171a; --color-dawn-core: oklch(84% 0.1 70); --color-band-ink-2: oklch(82% 0.015 230); --color-band-rule: oklch(94% 0.012 85 / 0.16);
   --color-bed: oklch(12% 0.01 235); --color-sun: oklch(84% 0.09 78); --color-store: oklch(82% 0.075 180); --color-peak: oklch(94% 0.012 85 / 0.06);
     --color-disabled: oklch(86% 0.01 82); --color-disabled-ink: oklch(52% 0.01 82);
-  --hi-light: inset 0 1px 0 oklch(100% 0 0 / 0.3); --shadow-thumb: 0 2px 8px oklch(0% 0 0 / 0.45); --shadow-text: 0 1px 2px oklch(0% 0 0 / 0.5); --shadow-lift: 0 2px 6px oklch(20% 0.02 80 / 0.08), 0 18px 36px -14px oklch(20% 0.02 80 / 0.28);
+  --hi-light: inset 0 1px 0 oklch(100% 0 0 / 0.3); --shadow-thumb: 0 2px 8px oklch(0% 0 0 / 0.45); --shadow-text: 0 1px 2px oklch(0% 0 0 / 0.5); --shadow-lift: 0 1px 4px oklch(20% 0.02 80 / 0.08), 0 4px 28px oklch(20% 0.02 80 / 0.16);
   --bed-inset: inset 0 2px 6px oklch(0% 0 0 / 0.35), inset 0 -1px 0 oklch(100% 0 0 / 0.05);
   
 }
