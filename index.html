@@ -27,10 +27,11 @@
     <div class="container nav__in">
       <a class="wordmark" href="#top">Coherence Power</a>
       <nav class="nav__links" aria-label="Main">
-        <a href="#results">Pilot results</a>
-        <a href="#how">How it works</a>
-        <a href="#team">Team</a>
         <a class="btn btn--small" href="#apply"><span class="long">Apply for early access</span><span class="short">Apply</span></a>
+        <div class="menu">
+          <button class="menu__btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Menu</span></button>
+          <ul class="menu__list" id="site-menu" hidden><li><a href="#results">Pilot results</a></li><li><a href="#how">How it works</a></li><li><a href="team.html">Team</a></li></ul>
+        </div>
       </nav>
     </div>
   </header>
@@ -91,19 +92,6 @@
     </ol>
     <p class="pay">Priced on results: we win when you see verified savings.</p>
     <p class="basis">Based on <a href="https://we3lab.stanford.edu/research/flexibility.html">decades of research</a> funded by the Department of Energy and supported by industrial partners.</p>
-  </div>
-</section>
-
-<section class="section team" id="team" aria-labelledby="team-title">
-  <div class="container">
-    <div class="section__head">
-      <h2 id="team-title">Team</h2>
-    </div>
-    <ul class="people">
-      <li><div class="portrait" data-slot><img src="assets/team/akshay-rao.jpg" alt="Akshay Rao" width="160" height="160" loading="lazy"><span aria-hidden="true">AR</span></div><div class="person"><h3>Dr. Akshay Rao</h3><p>Stanford PhD in process engineering; eight years building energy flexibility controls in lab and pilot settings.</p></div></li>
-      <li><div class="portrait" data-slot><img src="assets/team/ben-mucsi.jpg" alt="Ben Mucsi" width="160" height="160" loading="lazy"><span aria-hidden="true">BM</span></div><div class="person"><h3>Ben Mucsi</h3><p>Grid engineer turned consultant; championed industrial flexibility solutions around the world.</p></div></li>
-      <li><div class="portrait" data-slot><img src="assets/team/meagan-mauter.jpg" alt="Meagan Mauter" width="160" height="160" loading="lazy"><span aria-hidden="true">MM</span></div><div class="person"><h3>Prof. Meagan Mauter</h3><p>Stanford professor; founder and research director of the National Alliance for Water Innovation.</p></div></li>
-    </ul>
   </div>
 </section>
 
@@ -263,8 +251,13 @@ SOFTWARE.
   fader.addEventListener('input', () => { if (!frame) setTimeout(paint, 450); });
   start();
 
-  // team portraits: a photo that is not there yet leaves the initials showing
-  document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
+  // the menu: opens below its button, closes on Escape, outside clicks and link clicks
+  const mb = document.querySelector('.menu__btn'), ml = document.getElementById('site-menu');
+  const setMenu = (open) => { mb.setAttribute('aria-expanded', String(open)); ml.hidden = !open; };
+  mb.addEventListener('click', () => setMenu(ml.hidden));
+  ml.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ml.hidden) { setMenu(false); mb.focus(); } });
 
   // the one reveal
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });

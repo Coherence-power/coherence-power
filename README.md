@@ -1,8 +1,8 @@
 # Coherence Power
 
-Pre-launch landing page for Coherence Power: one page whose action is "Apply for early access".
+Pre-launch site for Coherence Power: a landing page whose action is "Apply for early access", and a team page (`team.html`). Both share `page.css` and a Menu button in the top right.
 
-- The live site is the files at the repo root: `index.html`, `page.css`, `tokens.css`, `base.css`, `fonts.css`, `model.js`, `fonts/`, `404.html`, `assets/`, `CNAME`. Only these are published. `_config.yml` keeps `archive/`, `docs/` and this README out of a branch-based Pages build, and `.github/workflows/pages.yml` uploads only these files.
+- The live site is the files at the repo root: `index.html`, `team.html`, `page.css`, `tokens.css`, `base.css`, `fonts.css`, `model.js`, `fonts/`, `404.html`, `assets/`, `CNAME`. Only these are published. `_config.yml` keeps `archive/`, `docs/` and this README out of a branch-based Pages build, and `.github/workflows/pages.yml` uploads only these files.
 - `archive/` holds earlier versions and is **not** deployed. `archive/landing-2026-11/` is the previous "Book a demo" page; the rest is the older multi-page site. To bring a page back, copy it to the repo root.
 - `docs/` holds the earlier design system and content notes.
 
