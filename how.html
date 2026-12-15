@@ -40,21 +40,21 @@
         <div class="container scene__in">
           <span class="scene__icon"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="12" height="22" rx="2"/><path d="M18 14h8v10h6M6 30h28M10 14h4M10 19h4"/><circle cx="31" cy="20" r="4"/></svg></span>
           <h2 id="s1-title">Model your system</h2>
-          <p>We build a digital twin of your system, without installing new monitoring.</p>
+          <p>We build a digital twin of your system and validate it against your utility bills. No expensive monitoring to install, and no hours digging through messy data.</p>
         </div>
       </section>
       <section class="scene" data-scene="2" aria-labelledby="s2-title">
         <div class="container scene__in">
           <span class="scene__icon"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="22" height="26" rx="2"/><path d="M12 14h12M12 19h12M12 24h7"/><path d="M28 30l6-14 2 1-6 14-3 1z"/></svg></span>
           <h2 id="s2-title">Engineer with it</h2>
-          <p>We integrate the twin into your existing workflows.</p>
+          <p>We integrate the digital twin into your existing workflows. Our team helps with the integration and handles software maintenance.</p>
         </div>
       </section>
       <section class="scene" data-scene="3" aria-labelledby="s3-title">
         <div class="container scene__in">
           <span class="scene__icon"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="20" rx="2"/><path d="M15 34h10M20 28v6"/><path d="M9 23l6-6 5 4 6-8 5 4"/></svg></span>
           <h2 id="s3-title">Operate with it</h2>
-          <p>We put the twin on a SCADA screen for your operators.</p>
+          <p>We deploy the digital twin in a secure environment and send its output to a SCADA screen your operators can follow.</p>
         </div>
       </section>
     <section class="scene scene--close" data-scene="4" aria-label="Pricing">
@@ -81,7 +81,10 @@
       const MEAN = RAW.reduce((a, v) => a + v, 0) / RAW.length;
       const box = (arr, r) => arr.map((_, i) => { let s = 0; for (let j = i - r; j <= i + r; j++) s += arr[Math.max(0, Math.min(N, j))]; return s / (2 * r + 1); });
       const DAY = box(RAW, 6).map((v) => v + (MEAN - v) * 0.2);
-      const SKETCH = box(DAY, 28).map((v) => 0.15 + 0.7 * v);
+      // the starting policy is today's operation: the baseline day, nearly flat, with wide uncertainty
+      const BASE = Array.from({ length: N + 1 }, (_, i) => CP.grid((i / N) * 24, 0) / 90);
+      const BMEAN = BASE.reduce((a, v) => a + v, 0) / BASE.length;
+      const SKETCH = BASE.map((v) => BMEAN + (v - BMEAN) * 0.25);
       const first = (x) => at(SKETCH, x);                                      // the first sketch
       const designed = (x) => at(DAY, x);                                      // after engineering: the eased flexible day
       // what operations show: one reading an hour, up to 0.075 off the design, smoothly joined
@@ -118,7 +121,7 @@
         if (runStart !== null) reached = Math.max(reached, t - runStart >= 1 / 0.11 ? 1 : head);
         const learnedAt = (x) => (runStart === null ? 0 : reached >= 1 ? 1 : Math.max(0, Math.min(1, (reached - x) / 0.05))) * deploy;
         const curve = (x) => { const d = first(x) + (designed(x) - first(x)) * design, o = d + (observed(x) - designed(x)) * learnedAt(x); return o; };
-        const bandAt = (x) => { const b = 0.24 - 0.15 * design + 0.05 * design * offPeak(x); /* model: wide; design: narrower; operations collapse it */ return (b + (0.02 - b) * learnedAt(x)) * (1 - close); };
+        const bandAt = (x) => { const b = 0.3 - 0.21 * design + 0.05 * design * offPeak(x); /* model: wide; design: narrower; operations collapse it */ return (b + (0.02 - b) * learnedAt(x)) * (1 - close); };
         cx.clearRect(0, 0, W, H);
         // engineering paper
         cx.globalAlpha = 1; cx.strokeStyle = rule; cx.lineWidth = 1; cx.beginPath();
@@ -214,17 +217,18 @@
     set(1);
   }
   // who we are: a card opens forward to show its description; one open at a time
-  const cards = document.querySelector('.cards');
-  if (cards) {
-    cards.classList.add('is-live');
+  const btns = [...document.querySelectorAll('.card__btn')];
+  if (btns.length) {
+    document.querySelectorAll('.cards').forEach((c) => c.classList.add('is-live'));
     const close = (b) => { b.setAttribute('aria-expanded', 'false'); b.closest('.card').classList.remove('is-open'); };
-    cards.querySelectorAll('.card__btn').forEach((b) => b.addEventListener('click', () => {
+    const opened = () => btns.filter((b) => b.getAttribute('aria-expanded') === 'true');
+    btns.forEach((b) => b.addEventListener('click', () => {
       const open = b.getAttribute('aria-expanded') !== 'true';
-      cards.querySelectorAll('.card__btn[aria-expanded="true"]').forEach(close);
+      opened().forEach(close);
       if (open) { b.setAttribute('aria-expanded', 'true'); b.closest('.card').classList.add('is-open'); }
     }));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cards.querySelectorAll('.card__btn[aria-expanded="true"]').forEach((b) => { close(b); b.focus(); }); });
-    document.addEventListener('click', (e) => { if (!e.target.closest('.card')) cards.querySelectorAll('.card__btn[aria-expanded="true"]').forEach(close); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') opened().forEach((b) => { close(b); b.focus(); }); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.card')) opened().forEach(close); });
   }
   // a photo that is not there yet leaves the initials showing
   document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
