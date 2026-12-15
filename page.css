@@ -196,7 +196,7 @@ body.dark .foot__row { color: var(--color-band-ink-2); }
 .card__in:hover { color: var(--color-ink); }
 .card__in:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .card__bio { margin: 0; padding: 0 var(--space-lg) var(--space-lg); color: var(--color-ink-2); }
-.cards.is-live .card__bio { position: absolute; z-index: 3; inset: 0 0 auto 0; aspect-ratio: 1; display: grid; align-content: end; padding: var(--space-lg); background: var(--color-bed); color: var(--color-band-ink); font-size: var(--text-md); line-height: 1.45; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity var(--dur-short, 240ms) var(--ease-out), transform var(--dur-short, 240ms) var(--ease-out); }
+.cards.is-live .card__bio { position: absolute; z-index: 3; inset: 0 0 auto 0; aspect-ratio: 1; display: grid; align-content: end; padding: var(--space-lg); background: linear-gradient(to top, color-mix(in oklab, var(--color-bed) 90%, transparent) 0%, color-mix(in oklab, var(--color-bed) 78%, transparent) 55%, color-mix(in oklab, var(--color-bed) 55%, transparent) 100%); /* the photo shows through, and a long bio stays legible to the top */ text-shadow: 0 1px 2px oklch(0% 0 0 / 0.5); color: var(--color-band-ink); font-size: var(--text-md); line-height: 1.45; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity var(--dur-short, 240ms) var(--ease-out), transform var(--dur-short, 240ms) var(--ease-out); }
 .cards.is-live .card:hover { transform: translateY(-2px); }
 .cards.is-live .card.is-open { z-index: 1; transform: translateY(-8px) scale(1.03); box-shadow: var(--shadow-panel); }
 .cards.is-live .card.is-open .card__bio { opacity: 1; transform: none; }
