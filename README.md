@@ -12,6 +12,7 @@ Pre-launch landing page for Coherence Power: one page whose action is "Apply for
 - `model.js` is the sample site (process load, on-site generation, storage) behind the chart and the flexible-capacity slider. The MW readout is a placeholder scale from 5 MW to 0.5 MW until a real site model replaces it.
 - The hero background is a contour field adapted from Isobar (github.com/ham7a311/Vitrine, MIT). The licence notice is in the script in `index.html`; keep it there.
 - Fonts (Instrument Sans, Figtree) are self-hosted in `fonts/`.
+- Team photos go in `assets/team/` as `akshay-rao.jpg`, `ben-mucsi.jpg` and `meagan-mauter.jpg` (square, at least 160 x 160 px). Until a file is there, that person's initials show instead.
 
 ## Apply for early access
 
