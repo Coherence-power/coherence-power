@@ -25,7 +25,7 @@
     const small = W < 560;
     const ticks = (small ? [0, 12, 24] : [0, 6, 12, 18, 24]).map((h) => `<text x="${X(h).toFixed(1)}" y="${H - 10}" text-anchor="${h === 0 ? 'start' : h === 24 ? 'end' : 'middle'}">${String(h).padStart(2, '0')}:00</text>`).join('');
     return `<rect class="peak" x="${X(16).toFixed(1)}" y="${top - 12}" width="${(X(21) - X(16)).toFixed(1)}" height="${(base - top + 12).toFixed(1)}"/>`
-      + `<text class="t-peak" x="${X(18.5).toFixed(1)}" y="${(top + 4).toFixed(1)}" text-anchor="middle">Peak tariff</text>`
+      + `<text class="t-peak" x="${X(18.5).toFixed(1)}" y="${(top + 4).toFixed(1)}" text-anchor="middle">Peak energy price</text>`
       + `<line class="zero" x1="${L}" y1="${Y(0).toFixed(1)}" x2="${R}" y2="${Y(0).toFixed(1)}"/>`
       + `<line class="axis" x1="${L}" y1="${base}" x2="${R}" y2="${base}"/>` + ticks
       + `<path class="s-gen" d="${path((h) => gen(h, c))}"/><path class="s-proc" d="${path((h) => proc(h, c))}"/><path class="s-store" d="${path((h) => store(h, c))}"/>`
