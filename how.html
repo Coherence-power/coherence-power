@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./page.css">
 </head>
-<body>
+<body class="dark">
 
 <div class="band">
   <header class="nav">
@@ -25,57 +25,137 @@
       </nav>
     </div>
   </header>
-  <div class="container page-head">
-    <h1>How it works</h1>
-  </div>
+
 </div>
 
-<main class="section">
-  <div class="container">
-    <div class="flowpage">
-      <figure class="flowmap" aria-label="The digital twin moves from your system to your engineering workflow to your operators’ SCADA screen" data-step="1">
-        <div class="flowmap__bed">
-          <div class="flowmap__track" aria-hidden="true"><span class="flowmap__fill"></span></div>
-          <span class="flowmap__twin" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="3" y="7" width="14" height="14" rx="3"/><rect class="ghost" x="11" y="7" width="14" height="14" rx="3"/></svg></span>
-          <ol class="flowmap__stations">
-            <li><a class="station" href="#step-1" data-go="1">
-              <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="12" height="22" rx="2"/><path d="M18 14h8v10h6M6 30h28"/><path d="M10 14h4M10 19h4"/><circle cx="31" cy="20" r="4"/></svg>
-              <span>Your system</span></a></li>
-            <li><a class="station" href="#step-2" data-go="2">
-              <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="22" height="26" rx="2"/><path d="M12 14h12M12 19h12M12 24h7"/><path d="M28 30l6-14 2 1-6 14-3 1z"/></svg>
-              <span>Engineering workflow</span></a></li>
-            <li><a class="station" href="#step-3" data-go="3">
-              <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="20" rx="2"/><path d="M15 34h10M20 28v6"/><path d="M9 23l6-6 5 4 6-8 5 4"/></svg>
-              <span>Operator SCADA</span></a></li>
-          </ol>
-          <p class="flowmap__legend"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="3"/><rect class="ghost" x="11" y="7" width="14" height="14" rx="3"/></svg>Your digital twin</p>
-        </div>
-      </figure>
-
-      <ol class="flowsteps">
-        <li id="step-1" data-step="1">
-          <h2>Model your system</h2>
+<main class="howdark">
+    <canvas class="morph" aria-hidden="true"></canvas>
+    <section class="scene scene--intro" data-scene="0" aria-labelledby="how-title">
+      <div class="container scene__in">
+        <h1 id="how-title">How it works</h1>
+        <p class="basis">Based on <a href="https://we3lab.stanford.edu/research/flexibility.html">decades of research</a> funded by the Department of Energy and supported by industrial partners.</p>
+      </div>
+    </section>
+      <section class="scene" data-scene="1" aria-labelledby="s1-title">
+        <div class="container scene__in">
+          <span class="scene__icon"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="12" height="22" rx="2"/><path d="M18 14h8v10h6M6 30h28M10 14h4M10 19h4"/><circle cx="31" cy="20" r="4"/></svg></span>
+          <h2 id="s1-title">Model your system</h2>
           <p>We build a digital twin of your system, without installing new monitoring.</p>
-          <p class="chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>No new sensors</p>
-        </li>
-        <li id="step-2" data-step="2">
-          <h2>Engineer with it</h2>
+        </div>
+      </section>
+      <section class="scene" data-scene="2" aria-labelledby="s2-title">
+        <div class="container scene__in">
+          <span class="scene__icon"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="22" height="26" rx="2"/><path d="M12 14h12M12 19h12M12 24h7"/><path d="M28 30l6-14 2 1-6 14-3 1z"/></svg></span>
+          <h2 id="s2-title">Engineer with it</h2>
           <p>We integrate the twin into your existing engineering workflow.</p>
-          <p class="chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Existing workflow</p>
-        </li>
-        <li id="step-3" data-step="3">
-          <h2>Operate with it</h2>
+        </div>
+      </section>
+      <section class="scene" data-scene="3" aria-labelledby="s3-title">
+        <div class="container scene__in">
+          <span class="scene__icon"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="20" rx="2"/><path d="M15 34h10M20 28v6"/><path d="M9 23l6-6 5 4 6-8 5 4"/></svg></span>
+          <h2 id="s3-title">Operate with it</h2>
           <p>We put the twin on a SCADA screen for your operators.</p>
-          <p class="chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>SCADA screen</p>
-        </li>
-      </ol>
-    </div>
+        </div>
+      </section>
+    <section class="scene scene--close" data-scene="4" aria-label="Pricing">
+      <div class="container scene__in">
+        <p class="pay">Priced on results: we win when you see verified savings.</p>
+      </div>
+    </section>
+    <script>
+    {
+      /* The contour field below is adapted from Isobar (github.com/ham7a311/Vitrine), used under this licence:
 
-    <div class="flowclose">
-      <p class="pay">Priced on results: we win when you see verified savings.</p>
-      <p class="basis">Based on <a href="https://we3lab.stanford.edu/research/flexibility.html">decades of research</a> funded by the Department of Energy and supported by industrial partners.</p>
-    </div>
-  </div>
+MIT License
+
+Copyright (c) 2026 Hamza Al-Bulushi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+      */
+      // one field behind the whole page: tangled at the system, a grid for engineering, rings at the optimum for operations
+      const cv = document.querySelector('.morph'), cx = cv.getContext('2d');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const steel = getComputedStyle(document.documentElement).getPropertyValue('--color-contour').trim();
+      const glow = getComputedStyle(document.documentElement).getPropertyValue('--color-dawn-core').trim();
+      const noise = (() => {
+        const perm = new Uint8Array(512); let sd = 7; const rand = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+        const p = Array.from({ length: 256 }, (_, i) => i).sort(() => rand() - 0.5);
+        for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+        const gr = new Float32Array(256).map(() => rand()), fade = (t) => t * t * (3 - 2 * t);
+        return (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+          const A = gr[perm[(xi & 255) + perm[yi & 255]]], B = gr[perm[((xi + 1) & 255) + perm[yi & 255]]], C = gr[perm[(xi & 255) + perm[(yi + 1) & 255]]], D = gr[perm[((xi + 1) & 255) + perm[(yi + 1) & 255]]];
+          const u = fade(xf), v = fade(yf); return A + (B - A) * u + (C - A) * v + (A - B - C + D) * u * v; };
+      })();
+      const CELL = 14, LEVELS = 14;
+      let W = 0, H = 0, cols = 0, rows = 0, field = new Float32Array(0), t = 30, u = 0, target = 0, frame = 0, prev = 0, last = 0;
+      const size = () => { const r = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0); cols = Math.ceil(W / CELL) + 1; rows = Math.ceil(H / CELL) + 1; field = new Float32Array(cols * rows); };
+      const scenes = [...document.querySelectorAll('.scene')];
+      const stage = () => { // 0 at the intro and the first step, 1 at the second, 2 at the third and the close
+        const mid = innerHeight / 2; let s = 0;
+        scenes.forEach((el) => { const r = el.getBoundingClientRect(), n = +el.dataset.scene; if (r.top < mid) s = Math.min(3, Math.max(0, n - 1) + Math.min(1, (mid - r.top) / r.height)); });
+        return Math.max(0, Math.min(2, s - 0.5));
+      };
+      const paint = () => {
+        const wN = Math.max(0, 1 - u), wG = Math.max(0, 1 - Math.abs(u - 1)), wR = Math.max(0, u - 1);
+        const ox = W < 720 ? W * 0.5 : W * 0.72, oy = W < 720 ? H * 0.28 : H * 0.5, reach = Math.max(W, H) * 0.55, k = 22, sc = 0.0028;
+        let lo = Infinity, hi = -Infinity;
+        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+          const x = i * CELL, y = j * CELL, dx = x - ox, dy = y - oy;
+          const n = noise(x * sc + t * 0.016, y * sc - t * 0.01) * 0.62 + noise(x * sc * 2.1 - t * 0.02, y * sc * 2.1 + 40) * 0.34 + noise(x * sc * 4.3, y * sc * 4.3 + t * 0.03) * 0.12;
+          const gr = 0.5 + 0.25 * (Math.sin(x / k + t * 0.05) + Math.sin(y / k));
+          const rg = Math.min(1, Math.sqrt(dx * dx + dy * dy) / reach);
+          const v = n * (wN + 0.12) + gr * wG + rg * wR;
+          field[j * cols + i] = v; if (v < lo) lo = v; if (v > hi) hi = v;
+        }
+        cx.clearRect(0, 0, W, H); cx.strokeStyle = steel; cx.lineCap = 'round';
+        for (let L = 1; L < LEVELS; L++) {
+          const iso = lo + ((hi - lo) * L) / LEVELS, major = L % 5 === 0;
+          cx.globalAlpha = major ? 0.3 : 0.12; cx.lineWidth = major ? 1.2 : 0.8; cx.beginPath();
+          for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+            const A = field[j * cols + i], B = field[j * cols + i + 1], C = field[(j + 1) * cols + i + 1], D = field[(j + 1) * cols + i];
+            const idx = (A > iso ? 8 : 0) | (B > iso ? 4 : 0) | (C > iso ? 2 : 0) | (D > iso ? 1 : 0);
+            if (idx === 0 || idx === 15) continue;
+            const x = i * CELL, y = j * CELL, f = (p, q) => (iso - p) / (q - p || 1e-6);
+            const tp = [x + CELL * f(A, B), y], rt = [x + CELL, y + CELL * f(B, C)], bt = [x + CELL * f(D, C), y + CELL], lf = [x, y + CELL * f(A, D)];
+            const seg = (p, q) => { cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); };
+            switch (idx) { case 1: case 14: seg(lf, bt); break; case 2: case 13: seg(bt, rt); break; case 3: case 12: seg(lf, rt); break; case 4: case 11: seg(tp, rt); break; case 6: case 9: seg(tp, bt); break; case 7: case 8: seg(lf, tp); break; case 5: seg(lf, tp); seg(bt, rt); break; case 10: seg(tp, rt); seg(lf, bt); break; }
+          }
+          cx.stroke();
+        }
+        if (wR > 0.05) { const g = cx.createRadialGradient(ox, oy, 0, ox, oy, 90); g.addColorStop(0, glow); g.addColorStop(1, 'transparent'); cx.globalAlpha = wR; cx.fillStyle = g; cx.beginPath(); cx.arc(ox, oy, 90, 0, 6.29); cx.fill(); }
+        cx.globalAlpha = 1;
+      };
+      const loop = (now) => {
+        frame = requestAnimationFrame(loop);
+        if (now - last < 50) return; // about 20 frames a second is enough for a slow field
+        if (!reduce) t += Math.min(0.1, (now - (prev || now)) / 1000);
+        prev = now; last = now;
+        u += (target - u) * (reduce ? 1 : 0.12);
+        paint();
+      };
+      const onScroll = () => { target = stage(); if (reduce) { u = target; paint(); } };
+      size(); onScroll(); u = target; paint();
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', () => { size(); onScroll(); paint(); }, { passive: true });
+      if (!reduce) frame = requestAnimationFrame(loop);
+    }
+    </script>
 </main>
 
 <footer class="foot">
