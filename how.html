@@ -64,96 +64,82 @@
     </section>
     <script>
     {
-      /* The contour field below is adapted from Isobar (github.com/ham7a311/Vitrine), used under this licence:
-
-MIT License
-
-Copyright (c) 2026 Hamza Al-Bulushi
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-      */
-      // one field behind the whole page: tangled at the system, a grid for engineering, rings at the optimum for operations
+      // One operating policy, drawn once and carried through every step:
+      // a dashed sketch with wide uncertainty, then tuned to arriving data, then live with a playhead and fresh readings.
       const cv = document.querySelector('.morph'), cx = cv.getContext('2d');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const steel = getComputedStyle(document.documentElement).getPropertyValue('--color-contour').trim();
-      const glow = getComputedStyle(document.documentElement).getPropertyValue('--color-dawn-core').trim();
-      const noise = (() => {
-        const perm = new Uint8Array(512); let sd = 7; const rand = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
-        const p = Array.from({ length: 256 }, (_, i) => i).sort(() => rand() - 0.5);
-        for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
-        const gr = new Float32Array(256).map(() => rand()), fade = (t) => t * t * (3 - 2 * t);
-        return (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-          const A = gr[perm[(xi & 255) + perm[yi & 255]]], B = gr[perm[((xi + 1) & 255) + perm[yi & 255]]], C = gr[perm[(xi & 255) + perm[(yi + 1) & 255]]], D = gr[perm[((xi + 1) & 255) + perm[(yi + 1) & 255]]];
-          const u = fade(xf), v = fade(yf); return A + (B - A) * u + (C - A) * v + (A - B - C + D) * u * v; };
-      })();
-      const CELL = 14, LEVELS = 14;
-      let W = 0, H = 0, cols = 0, rows = 0, field = new Float32Array(0), t = 30, u = 0, target = 0, frame = 0, prev = 0, last = 0;
-      const size = () => { const r = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0); cols = Math.ceil(W / CELL) + 1; rows = Math.ceil(H / CELL) + 1; field = new Float32Array(cols * rows); };
+      const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+      const ink = css('--color-band-ink'), teal = css('--color-store'), sun = css('--color-sun'), rule = css('--color-band-rule');
+      const first = (x) => 0.5 + 0.22 * Math.sin(2 * Math.PI * (x - 0.15));                // the first sketch
+      const tuned = (x) => first(x) + 0.09 * Math.sin(6 * Math.PI * x + 0.6) - 0.05 * Math.sin(10 * Math.PI * x); // what the data shows
+      const SAMPLES = Array.from({ length: 18 }, (_, i) => { const x = (i + 0.5) / 18; return { x, y: tuned(x) + 0.03 * Math.sin(i * 7.3) }; });
+      let W = 0, H = 0, t = 0, u = 0, target = 0, prev = 0, last = 0, live = [];
+      const size = () => { const r = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0); };
       const scenes = [...document.querySelectorAll('.scene')];
-      const stage = () => { // 0 at the intro and the first step, 1 at the second, 2 at the third and the close
+      const stage = () => { // 0 at the first step, 1 at the second, 2 at the third and after
         const mid = innerHeight / 2; let s = 0;
         scenes.forEach((el) => { const r = el.getBoundingClientRect(), n = +el.dataset.scene; if (r.top < mid) s = Math.min(3, Math.max(0, n - 1) + Math.min(1, (mid - r.top) / r.height)); });
         return Math.max(0, Math.min(2, s - 0.5));
       };
+      const ease = (a, b, v) => { const k = Math.max(0, Math.min(1, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
       const paint = () => {
-        const wN = Math.max(0, 1 - u), wG = Math.max(0, 1 - Math.abs(u - 1)), wR = Math.max(0, u - 1);
-        const ox = W < 720 ? W * 0.5 : W * 0.72, oy = W < 720 ? H * 0.28 : H * 0.5, reach = Math.max(W, H) * 0.55, k = 22, sc = 0.0028;
-        let lo = Infinity, hi = -Infinity;
-        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-          const x = i * CELL, y = j * CELL, dx = x - ox, dy = y - oy;
-          const n = noise(x * sc + t * 0.016, y * sc - t * 0.01) * 0.62 + noise(x * sc * 2.1 - t * 0.02, y * sc * 2.1 + 40) * 0.34 + noise(x * sc * 4.3, y * sc * 4.3 + t * 0.03) * 0.12;
-          const gr = 0.5 + 0.25 * (Math.sin(x / k + t * 0.05) + Math.sin(y / k));
-          const rg = Math.min(1, Math.sqrt(dx * dx + dy * dy) / reach);
-          const v = n * (wN + 0.12) + gr * wG + rg * wR;
-          field[j * cols + i] = v; if (v < lo) lo = v; if (v > hi) hi = v;
+        const phone = W < 720;
+        const X0 = phone ? W * 0.06 : W * 0.54, X1 = phone ? W * 0.94 : W * 0.94;
+        const Y0 = phone ? H * 0.07 : H * 0.18, Y1 = phone ? H * 0.27 : H * 0.82;
+        const px = (x) => X0 + x * (X1 - X0), py = (v) => Y1 - v * (Y1 - Y0);
+        const tune = ease(0.15, 1.1, u), deploy = ease(1.05, 1.9, u);
+        const drift = deploy * 0.015 * Math.sin(t * 0.7);                       // live readings keep nudging it
+        const curve = (x) => first(x) + (tuned(x) - first(x)) * tune + drift * Math.sin(4 * Math.PI * x + t * 0.3);
+        const band = 0.2 * (1 - tune) + 0.03;
+        cx.clearRect(0, 0, W, H);
+        // engineering paper
+        cx.globalAlpha = 1; cx.strokeStyle = rule; cx.lineWidth = 1; cx.beginPath();
+        for (let i = 0; i <= 8; i++) { const x = px(i / 8); cx.moveTo(x, Y0); cx.lineTo(x, Y1); }
+        for (let j = 0; j <= 4; j++) { const y = Y0 + (j / 4) * (Y1 - Y0); cx.moveTo(X0, y); cx.lineTo(X1, y); }
+        cx.stroke();
+        // uncertainty band
+        cx.beginPath();
+        for (let i = 0; i <= 120; i++) { const x = i / 120; cx[i ? 'lineTo' : 'moveTo'](px(x), py(curve(x) + band)); }
+        for (let i = 120; i >= 0; i--) { const x = i / 120; cx.lineTo(px(x), py(curve(x) - band)); }
+        cx.closePath(); cx.fillStyle = teal; cx.globalAlpha = 0.1; cx.fill();
+        // data arriving while engineering, then fresh readings at the playhead once live
+        const shown = Math.round(tune * SAMPLES.length);
+        cx.fillStyle = sun;
+        SAMPLES.slice(0, shown).forEach((p, i) => { cx.globalAlpha = 0.9 * (1 - deploy * 0.6); cx.beginPath(); cx.arc(px(p.x), py(p.y), 3, 0, 6.29); cx.fill(); });
+        const head = (t * 0.05) % 1;
+        if (deploy > 0.05) {
+          if (!live.length || Math.abs(live[live.length - 1].x - head) > 0.06) live.push({ x: head, y: curve(head) + 0.025 * Math.sin(head * 40), at: t });
+          live = live.filter((p) => t - p.at < 14);
+          live.forEach((p) => { cx.globalAlpha = deploy * Math.max(0, 1 - (t - p.at) / 14); cx.beginPath(); cx.arc(px(p.x), py(p.y), 3, 0, 6.29); cx.fill(); });
         }
-        cx.clearRect(0, 0, W, H); cx.strokeStyle = steel; cx.lineCap = 'round';
-        for (let L = 1; L < LEVELS; L++) {
-          const iso = lo + ((hi - lo) * L) / LEVELS, major = L % 5 === 0;
-          cx.globalAlpha = major ? 0.3 : 0.12; cx.lineWidth = major ? 1.2 : 0.8; cx.beginPath();
-          for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
-            const A = field[j * cols + i], B = field[j * cols + i + 1], C = field[(j + 1) * cols + i + 1], D = field[(j + 1) * cols + i];
-            const idx = (A > iso ? 8 : 0) | (B > iso ? 4 : 0) | (C > iso ? 2 : 0) | (D > iso ? 1 : 0);
-            if (idx === 0 || idx === 15) continue;
-            const x = i * CELL, y = j * CELL, f = (p, q) => (iso - p) / (q - p || 1e-6);
-            const tp = [x + CELL * f(A, B), y], rt = [x + CELL, y + CELL * f(B, C)], bt = [x + CELL * f(D, C), y + CELL], lf = [x, y + CELL * f(A, D)];
-            const seg = (p, q) => { cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); };
-            switch (idx) { case 1: case 14: seg(lf, bt); break; case 2: case 13: seg(bt, rt); break; case 3: case 12: seg(lf, rt); break; case 4: case 11: seg(tp, rt); break; case 6: case 9: seg(tp, bt); break; case 7: case 8: seg(lf, tp); break; case 5: seg(lf, tp); seg(bt, rt); break; case 10: seg(tp, rt); seg(lf, bt); break; }
-          }
+        // the policy itself: dashed while it is a sketch, solid once tuned
+        cx.globalAlpha = 1; cx.strokeStyle = teal; cx.lineWidth = 2.5; cx.lineJoin = 'round';
+        cx.setLineDash(tune < 0.98 ? [10 * (1 - tune) + 1, 8 * (1 - tune)] : []);
+        cx.beginPath();
+        for (let i = 0; i <= 160; i++) { const x = i / 160; cx[i ? 'lineTo' : 'moveTo'](px(x), py(curve(x))); }
+        cx.stroke(); cx.setLineDash([]);
+        // live: the stretch already run is brighter, with a playhead
+        if (deploy > 0.05) {
+          cx.globalAlpha = deploy; cx.strokeStyle = ink; cx.lineWidth = 2.5; cx.beginPath();
+          for (let i = 0; i <= Math.floor(head * 160); i++) { const x = i / 160; cx[i ? 'lineTo' : 'moveTo'](px(x), py(curve(x))); }
           cx.stroke();
+          cx.globalAlpha = deploy * 0.5; cx.strokeStyle = ink; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(px(head), Y0); cx.lineTo(px(head), Y1); cx.stroke();
         }
-        if (wR > 0.05) { const g = cx.createRadialGradient(ox, oy, 0, ox, oy, 90); g.addColorStop(0, glow); g.addColorStop(1, 'transparent'); cx.globalAlpha = wR; cx.fillStyle = g; cx.beginPath(); cx.arc(ox, oy, 90, 0, 6.29); cx.fill(); }
+        cx.globalAlpha = 0.85; cx.fillStyle = ink; cx.font = '500 13px Figtree, sans-serif';
+        cx.fillText('Your operating policy', X0, Y0 - 12);
         cx.globalAlpha = 1;
       };
       const loop = (now) => {
-        frame = requestAnimationFrame(loop);
-        if (now - last < 50) return; // about 20 frames a second is enough for a slow field
-        if (!reduce) t += Math.min(0.1, (now - (prev || now)) / 1000);
-        prev = now; last = now;
-        u += (target - u) * (reduce ? 1 : 0.12);
-        paint();
+        requestAnimationFrame(loop);
+        if (now - last < 33) return;
+        t += Math.min(0.1, (now - (prev || now)) / 1000); prev = now; last = now;
+        u += (target - u) * 0.12; paint();
       };
       const onScroll = () => { target = stage(); if (reduce) { u = target; paint(); } };
       size(); onScroll(); u = target; paint();
       addEventListener('scroll', onScroll, { passive: true });
-      addEventListener('resize', () => { size(); onScroll(); paint(); }, { passive: true });
-      if (!reduce) frame = requestAnimationFrame(loop);
+      addEventListener('resize', () => { size(); paint(); }, { passive: true });
+      if (!reduce) requestAnimationFrame(loop);
     }
     </script>
 </main>
