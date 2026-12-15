@@ -62,6 +62,7 @@
         <p class="pay">Priced on results: we win when you see verified savings.</p>
       </div>
     </section>
+    <script src="./model.js"></script>
     <script>
     {
       // One operating policy, drawn once and carried through every step:
@@ -77,10 +78,10 @@
       let W = 0, H = 0, t = 0, u = 0, target = 0, prev = 0, last = 0, live = [], runStart = null, reached = 0;
       const size = () => { const r = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0); };
       const scenes = [...document.querySelectorAll('.scene')];
-      const stage = () => { // 0 at the first step, 1 at the second, 2 at the third and after
+      const stage = () => { // 0 at the first step, 1 at the second, 2 at the third, 3 at the pricing close
         const mid = innerHeight / 2; let s = 0;
-        scenes.forEach((el) => { const r = el.getBoundingClientRect(), n = +el.dataset.scene; if (r.top < mid) s = Math.min(3, Math.max(0, n - 1) + Math.min(1, (mid - r.top) / r.height)); });
-        return Math.max(0, Math.min(2, s - 0.5));
+        scenes.forEach((el) => { const r = el.getBoundingClientRect(), n = +el.dataset.scene; if (r.top < mid) s = Math.min(4, Math.max(0, n - 1) + Math.min(1, (mid - r.top) / r.height)); });
+        return Math.max(0, Math.min(3, s - 0.5));
       };
       const ease = (a, b, v) => { const k = Math.max(0, Math.min(1, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
       const paint = () => {
@@ -88,21 +89,37 @@
         const X0 = phone ? gutter : W * 0.54, X1 = W - gutter;
         const Y0 = phone ? 112 : H * 0.18, Y1 = phone ? Y0 + Math.min(H * 0.26, 240) : H * 0.82;
         const px = (x) => X0 + x * (X1 - X0), py = (v) => Y1 - v * (Y1 - Y0);
-        const design = ease(0.15, 1.1, u), deploy = ease(1.05, 1.9, u);
+        const design = ease(0.15, 1.1, u), deploy = ease(1.05, 1.9, u), close = ease(2.1, 2.9, u);
+        // the close: the same day as the home page, grid draw without flexibility (baseline) and with it (the policy)
+        const day = (x, c) => CP.grid(x * 24, c) / 90;
         // live sweep: starts when operations begin, resets if the reader scrolls back
         if (deploy > 0.5 && runStart === null) { runStart = t; reached = 0; live = []; }
         if (deploy < 0.05) { runStart = null; reached = 0; live = []; }
         const head = runStart === null ? 0 : ((t - runStart) * 0.11) % 1;
         if (runStart !== null) reached = Math.max(reached, t - runStart >= 1 / 0.11 ? 1 : head);
         const learnedAt = (x) => (runStart === null ? 0 : reached >= 1 ? 1 : Math.max(0, Math.min(1, (reached - x) / 0.05))) * deploy;
-        const curve = (x) => { const d = first(x) + (designed(x) - first(x)) * design; return d + (observed(x) - designed(x)) * learnedAt(x); };
-        const bandAt = (x) => { const b = 0.24 - 0.15 * design; /* model: wide; design: narrower; operations collapse it */ return b + (0.02 - b) * learnedAt(x); };
+        const curve = (x) => { const d = first(x) + (designed(x) - first(x)) * design, o = d + (observed(x) - designed(x)) * learnedAt(x); return o + (day(x, 1) - o) * close; };
+        const bandAt = (x) => { const b = 0.24 - 0.15 * design; /* model: wide; design: narrower; operations collapse it */ return (b + (0.02 - b) * learnedAt(x)) * (1 - close); };
         cx.clearRect(0, 0, W, H);
         // engineering paper
         cx.globalAlpha = 1; cx.strokeStyle = rule; cx.lineWidth = 1; cx.beginPath();
         for (let i = 0; i <= 8; i++) { const x = px(i / 8); cx.moveTo(x, Y0); cx.lineTo(x, Y1); }
         for (let j = 0; j <= 4; j++) { const y = Y0 + (j / 4) * (Y1 - Y0); cx.moveTo(X0, y); cx.lineTo(X1, y); }
         cx.stroke();
+        // the close: peak price window and the baseline day
+        if (close > 0.01) {
+          cx.globalAlpha = 0.1 * close; cx.fillStyle = sun; cx.fillRect(px(16 / 24), Y0, px(21 / 24) - px(16 / 24), Y1 - Y0);
+          cx.globalAlpha = 0.9 * close; cx.fillStyle = sun; cx.font = '500 13px Figtree, sans-serif'; cx.textBaseline = 'top'; cx.textAlign = 'center';
+          cx.fillText('Peak price', px(18.5 / 24), Y0 + 8); cx.textAlign = 'left';
+          cx.globalAlpha = 0.7 * close; cx.fillStyle = ink; cx.textBaseline = 'top';
+          [0, 12, 24].forEach((h) => { cx.textAlign = h === 0 ? 'left' : h === 24 ? 'right' : 'center'; cx.fillText(String(h).padStart(2, '0') + ':00', px(h / 24), Y1 + 8); });
+          cx.textAlign = 'left';
+          cx.globalAlpha = 0.75 * close; cx.strokeStyle = ink; cx.lineWidth = 1.75; cx.setLineDash([6, 5]); cx.beginPath();
+          for (let i = 0; i <= 160; i++) { const x = i / 160; cx[i ? 'lineTo' : 'moveTo'](px(x), py(day(x, 0))); }
+          cx.stroke(); cx.setLineDash([]);
+          cx.fillStyle = ink; cx.textBaseline = 'bottom'; cx.textAlign = 'center';
+          cx.fillText('Baseline', px(18.5 / 24), py(day(18.5 / 24, 0)) - 10); cx.textAlign = 'left';
+        }
         // uncertainty band, collapsing behind the playhead once live
         cx.save(); cx.beginPath(); cx.rect(X0, Y0, X1 - X0, Y1 - Y0); cx.clip();
         cx.beginPath();
@@ -115,7 +132,7 @@
           if (!live.length || Math.abs(live[live.length - 1].x - head) > 0.045) live.push({ x: head, y: observed(head) + 0.02 * Math.sin(head * 53 + t), at: t });
           live = live.filter((p) => t - p.at < 12);
           cx.fillStyle = sun;
-          live.forEach((p) => { cx.globalAlpha = deploy * Math.max(0, 1 - (t - p.at) / 12); cx.beginPath(); cx.arc(px(p.x), py(p.y), 3, 0, 6.29); cx.fill(); });
+          live.forEach((p) => { cx.globalAlpha = deploy * (1 - close) * Math.max(0, 1 - (t - p.at) / 12); cx.beginPath(); cx.arc(px(p.x), py(p.y), 3, 0, 6.29); cx.fill(); });
         }
         // the policy: dashed while it is a sketch, solid once engineered
         cx.globalAlpha = 1; cx.strokeStyle = teal; cx.lineWidth = 2.5; cx.lineJoin = 'round';
@@ -124,9 +141,9 @@
         for (let i = 0; i <= 160; i++) { const x = i / 160; cx[i ? 'lineTo' : 'moveTo'](px(x), py(curve(x))); }
         cx.stroke(); cx.setLineDash([]);
         if (runStart !== null) {
-          cx.globalAlpha = deploy * 0.6; cx.strokeStyle = ink; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(px(head), Y0); cx.lineTo(px(head), Y1); cx.stroke();
+          cx.globalAlpha = deploy * (1 - close) * 0.6; cx.strokeStyle = ink; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(px(head), Y0); cx.lineTo(px(head), Y1); cx.stroke();
         }
-        cx.globalAlpha = 0.85; cx.fillStyle = ink; cx.font = '500 13px Figtree, sans-serif'; cx.textBaseline = 'bottom';
+        cx.globalAlpha = 0.85; cx.fillStyle = ink; cx.font = '500 13px Figtree, sans-serif'; cx.textBaseline = 'bottom'; cx.textAlign = 'left';
         cx.fillText('Your operating policy', X0, Y0 - 8);
         cx.globalAlpha = 1;
       };
