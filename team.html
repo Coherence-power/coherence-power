@@ -20,7 +20,7 @@
         <a class="btn btn--small" href="./#apply"><span class="long">Apply for early access</span><span class="short">Apply</span></a>
         <div class="menu">
           <button class="menu__btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Menu</span></button>
-          <ul class="menu__list" id="site-menu" hidden><li><a href="./#results">Pilot results</a></li><li><a href="./#how">How it works</a></li><li><a href="team.html" aria-current="page">Team</a></li></ul>
+          <ul class="menu__list" id="site-menu" hidden><li><a href="./#results">Pilot results</a></li><li><a href="how.html">How it works</a></li><li><a href="team.html" aria-current="page">Team</a></li></ul>
         </div>
       </nav>
     </div>
@@ -32,11 +32,7 @@
 
 <main class="section">
   <div class="container">
-    <ul class="people">
-      <li><div class="portrait" data-slot><img src="assets/team/akshay-rao.jpg" alt="Akshay Rao" width="160" height="160" ><span aria-hidden="true">AR</span></div><div class="person"><h2>Dr. Akshay Rao</h2><p>Stanford PhD in process engineering; eight years building energy flexibility controls in lab and pilot settings.</p></div></li>
-      <li><div class="portrait" data-slot><img src="assets/team/ben-mucsi.jpg" alt="Ben Mucsi" width="160" height="160" ><span aria-hidden="true">BM</span></div><div class="person"><h2>Ben Mucsi</h2><p>Grid engineer turned consultant; championed industrial flexibility solutions around the world.</p></div></li>
-      <li><div class="portrait" data-slot><img src="assets/team/meagan-mauter.jpg" alt="Meagan Mauter" width="160" height="160" ><span aria-hidden="true">MM</span></div><div class="person"><h2>Prof. Meagan Mauter</h2><p>Stanford professor; founder and research director of the National Alliance for Water Innovation.</p></div></li>
-    </ul>
+    
   </div>
 </main>
 
@@ -48,7 +44,6 @@
 
 <script>
 {
-
   // the menu: opens below its button, closes on Escape, outside clicks and link clicks
   const mb = document.querySelector('.menu__btn'), ml = document.getElementById('site-menu');
   const setMenu = (open) => { mb.setAttribute('aria-expanded', String(open)); ml.hidden = !open; };

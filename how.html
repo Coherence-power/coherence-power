@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How it works: Coherence Power</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Coherence Power works: a digital twin of your system, in your engineering workflow and on your operators’ SCADA screen.">
+<meta name="theme-color" content="#14171a">
+<link rel="canonical" href="https://www.coherencepower.com/how.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./page.css">
+</head>
+<body>
+
+<div class="band">
+  <header class="nav">
+    <div class="container nav__in">
+      <a class="wordmark" href="./">Coherence Power</a>
+      <nav class="nav__links" aria-label="Main">
+        <a class="btn btn--small" href="./#apply"><span class="long">Apply for early access</span><span class="short">Apply</span></a>
+        <div class="menu">
+          <button class="menu__btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Menu</span></button>
+          <ul class="menu__list" id="site-menu" hidden><li><a href="./#results">Pilot results</a></li><li><a href="how.html" aria-current="page">How it works</a></li><li><a href="team.html">Team</a></li></ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <div class="container page-head">
+    <h1>How it works</h1>
+  </div>
+</div>
+
+<main class="section">
+  <div class="container">
+    <ol class="steps">
+      <li>We build a digital twin of your system, without installing new monitoring.</li>
+      <li>We integrate the twin into your existing engineering workflow.</li>
+      <li>We put the twin on a SCADA screen for your operators.</li>
+    </ol>
+    <p class="pay">Priced on results: we win when you see verified savings.</p>
+    <p class="basis">Based on <a href="https://we3lab.stanford.edu/research/flexibility.html">decades of research</a> funded by the Department of Energy and supported by industrial partners.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="container foot__row">
+    <span>© 2026 Coherence Power</span>
+  </div>
+</footer>
+
+<script>
+{
+  // the menu: opens below its button, closes on Escape, outside clicks and link clicks
+  const mb = document.querySelector('.menu__btn'), ml = document.getElementById('site-menu');
+  const setMenu = (open) => { mb.setAttribute('aria-expanded', String(open)); ml.hidden = !open; };
+  mb.addEventListener('click', () => setMenu(ml.hidden));
+  ml.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ml.hidden) { setMenu(false); mb.focus(); } });
+  // a photo that is not there yet leaves the initials showing
+  document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
+}
+</script>
+</body>
+</html>
