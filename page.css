@@ -119,7 +119,7 @@ p { color: var(--color-muted); font-size: 1.0625rem; line-height: 1.6; }
 .stats li:first-child { padding-left: 0; border-left: 0; }
 .stats b { font: 400 clamp(3.25rem, 6vw, 6rem)/0.95 var(--font-display); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; color: var(--color-accent); white-space: nowrap; margin-bottom: var(--space-xs); }
 .stats .what { font: 500 var(--text-lg)/1.3 var(--font-display); color: var(--color-ink); }
-.stats .context { display: block; min-height: calc(2 * 1.5em); max-width: 32ch; font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); }
+.stats .context { display: block; min-height: calc(2 * 1.5em); max-width: 40ch; font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); }
 .mini { display: block; width: 100%; max-width: 220px; height: auto; margin-bottom: var(--space-md); overflow: visible; }
 .mini__line { fill: none; stroke: var(--color-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .mini__band { fill: var(--color-accent); opacity: 0.16; }
