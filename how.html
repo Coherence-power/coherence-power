@@ -86,6 +86,7 @@
       const designed = (x) => at(DAY, x);                                      // after engineering: the eased flexible day
       // what operations show: one reading an hour, up to 0.075 off the design, smoothly joined
       const OFF = Array.from({ length: 25 }, (_, h) => 0.075 * Math.sin(h * 12.9898 + 4.1) * Math.cos(h * 3.7));
+      OFF[17] = 0.035; // the first reading inside peak price sits above the window's average, so it never reads as a shutdown
       const offAt = (x) => { const f = Math.max(0, Math.min(24, x * 24)), i = Math.floor(f), k = (1 - Math.cos(Math.PI * (f - i))) / 2; return OFF[i] + (OFF[Math.min(24, i + 1)] - OFF[i]) * k; };
       const observed = (x) => Math.max(0, designed(x) + offAt(x));
       const offPeak = (x) => { const h = x * 24; return 1 - Math.max(0, Math.min(1, (h - 15) / 1, (22 - h) / 1)); }; // 1 outside the 16 to 21 h window, ramped over an hour
