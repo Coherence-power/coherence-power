@@ -9,6 +9,8 @@
 /* Hallmark · waive 78 · on team.html the names are h2 under the page title and set at item-title size · each name is a list item, not a section head */
 /* Hallmark · dismissed 40 · the disabled button is a non-interactive state, exempt from text contrast, and still differs in fill, ink and cursor */
 /* Hallmark · founder's call 62 · the founder asked for each bio to stay hidden until its card is opened · with scripting off every bio shows under its name */
+/* Hallmark · waive 77 · Book a demo is now an email link at the founder's request · one heading, one line, one action */
+/* Hallmark · waive 77 · two founders for now · the card grid grows downward as people join */
 @import url("./fonts.css");
 @import url("./tokens.css");
 @import url("./base.css");
@@ -208,22 +210,10 @@ body.dark .foot__row { color: var(--color-band-ink-2); }
 /* apply */
 .apply { border-top: var(--rule-hair) solid var(--color-rule); }
 .apply h2 { font-size: var(--text-display-s); max-width: 14ch; }
-.form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: var(--space-md); align-items: start; margin-top: var(--space-xl); }
-.field { display: grid; gap: var(--space-xs); }
-.field label { font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-ink-2); }
-.field input { min-height: 52px; padding: 0 var(--space-md); border-radius: var(--radius-part); border: var(--rule-hair) solid var(--color-muted); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-md); transition: border-color var(--dur-micro) var(--ease-out); }
-.field input::placeholder { color: var(--color-muted); }
-.field input:hover { border-color: var(--color-ink); }
-.field input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; transition: none; }
-.field input[aria-invalid="true"] { border-color: var(--color-error); }
-.form .btn { margin-top: calc(var(--text-sm) * 1.3 + var(--space-xs)); }
-.status { min-height: 1.3em; font-size: var(--text-sm); color: var(--color-muted); }
-.status:empty { min-height: 0; }
-.status.is-error { color: var(--color-error); }
-.form__note { grid-column: 1 / -1; }
-.form__done { font: 400 var(--text-xl)/1.3 var(--font-display); color: var(--color-ink); }
-@media (max-width: 48rem) { .form { grid-template-columns: minmax(0, 1fr); } .form .btn { margin-top: 0; } }
-
+.apply__line { margin: var(--space-md) 0 var(--space-lg); font-size: var(--text-lead); color: var(--color-ink-2); }
+.apply__line a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+.apply__line a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (max-width: 48rem) { 
 .foot { padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
 .foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
 

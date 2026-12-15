@@ -21,14 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Inject Formspree form ID
-        env:
-          FORM_ID: ${{ secrets.FORMSPREE_FORM_ID }}
+      - name: Assemble the site
         run: |
-          test -n "$FORM_ID" || { echo "FORMSPREE_FORM_ID secret is not set"; exit 1; }
           mkdir _dist
           cp -r index.html how.html team.html 404.html page.css tokens.css base.css fonts.css model.js fonts vendor CNAME robots.txt sitemap.xml assets _dist/
-          sed -i "s/YOUR_FORM_ID/${FORM_ID}/g" _dist/index.html
       - name: Version the stylesheets and scripts
         # each deploy gets new URLs for its CSS and JS, so a browser never pairs a new page with a cached old stylesheet
         run: |

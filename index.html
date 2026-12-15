@@ -26,7 +26,7 @@
     <div class="container nav__in">
       <a class="wordmark" href="#top">Coherence Power</a>
       <nav class="nav__links" aria-label="Main">
-        <a class="btn btn--small" href="#apply">Book a demo</a>
+        <a class="btn btn--small" href="mailto:demo@coherencepower.com?subject=Demo%20request">Book a demo</a>
         <div class="menu">
           <button class="menu__btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Menu</span></button>
           <ul class="menu__list" id="site-menu" hidden><li><a href="#results">Pilot results</a></li><li><a href="how.html">How it works</a></li><li><a href="team.html">Who we are</a></li></ul>
@@ -41,7 +41,7 @@
         <h1 id="hero-title">Turn energy management into bankable revenue</h1>
         <div class="hero__side">
           <div class="actions">
-            <a class="btn btn--primary" href="#apply">Book a demo</a>
+            <a class="btn btn--primary" href="mailto:demo@coherencepower.com?subject=Demo%20request">Book a demo</a>
           </div>
         </div>
       </div>
@@ -78,23 +78,8 @@
 <section class="section apply" id="apply" aria-labelledby="apply-title">
   <div class="container">
     <h2 id="apply-title">Book a demo</h2>
-    <form class="form" action="https://formspree.io/f/YOUR_FORM_ID"
-      method="POST"
-      data-endpoint="https://formspree.io/f/YOUR_FORM_ID" novalidate>
-      <input type="hidden" name="_subject" value="Demo request">
-      <div class="field">
-        <label for="name">Name</label>
-        <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" enterkeyhint="next" aria-describedby="name-status">
-        <p class="status" id="name-status" aria-live="polite"></p>
-      </div>
-      <div class="field">
-        <label for="email">Work email</label>
-        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" autocapitalize="off" required aria-required="true" enterkeyhint="send" placeholder="you@company.com" aria-describedby="email-status">
-        <p class="status" id="email-status" aria-live="polite"></p>
-      </div>
-      <button class="btn btn--primary" type="submit">Book a demo</button>
-      <p class="status form__note" id="form-status" aria-live="polite"></p>
-    </form>
+    <p class="apply__line">Email us and we&rsquo;ll find a time: <a href="mailto:demo@coherencepower.com?subject=Demo%20request">demo@coherencepower.com</a></p>
+    <a class="btn btn--primary" href="mailto:demo@coherencepower.com?subject=Demo%20request">Book a demo</a>
   </div>
 </section>
 
@@ -172,24 +157,6 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
-  // apply: name and work email only
-  const free = /@(gmail|googlemail|yahoo|hotmail|outlook|live|icloud|me|aol|proton|protonmail|gmx)\./i;
-  const form = document.querySelector('form[data-endpoint]');
-  const say = (id, msg, bad) => { const p = document.getElementById(id); p.textContent = msg; p.classList.toggle('is-error', !!bad); };
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = form.name.value.trim(), email = form.email.value.trim();
-    let first = null;
-    const nOk = name.length > 1; form.name.setAttribute('aria-invalid', String(!nOk)); say('name-status', nOk ? '' : 'Enter your name.', !nOk); if (!nOk) first = form.name;
-    let eMsg = ''; if (!email || !form.email.checkValidity()) eMsg = 'Enter an email address, such as name@company.com.'; else if (free.test(email)) eMsg = 'Use your company email address, so we can see which OEM you work for.';
-    form.email.setAttribute('aria-invalid', String(!!eMsg)); say('email-status', eMsg, !!eMsg); if (eMsg && !first) first = form.email;
-    if (first) { first.focus(); return; }
-    if (!form.dataset.endpoint || form.dataset.endpoint.includes('YOUR_' + 'FORM_ID') /* split so the deploy step's replace leaves it alone */) { say('form-status', 'Nothing was sent. This form is not connected yet.'); return; }
-    const b = form.querySelector('button'); b.setAttribute('aria-busy', 'true'); b.disabled = true;
-    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then((r) => { if (!r.ok) throw 0; form.innerHTML = '<p class="form__done" role="status"></p>'; form.firstChild.textContent = 'Thanks, ' + name.split(' ')[0] + '. We will reply to ' + email + '.'; })
-      .catch(() => { say('form-status', 'Your application did not go through. Try again in a minute.', true); b.removeAttribute('aria-busy'); b.disabled = false; });
-  });
 }
 </script>
 </body>
