@@ -28,8 +28,8 @@ jobs:
         run: |
           test -n "$FORM_ID" || { echo "FORMSPREE_FORM_ID secret is not set"; exit 1; }
           mkdir _dist
-          cp -r index.html 404.html styles.css main.js CNAME robots.txt sitemap.xml assets _dist/
-          sed -i "s/YOUR_FORM_ID/${FORM_ID}/" _dist/index.html
+          cp -r index.html 404.html page.css tokens.css base.css fonts.css model.js fonts CNAME robots.txt sitemap.xml assets _dist/
+          sed -i "s/YOUR_FORM_ID/${FORM_ID}/g" _dist/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

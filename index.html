@@ -1,125 +1,279 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Coherence Power: master planning for plant expansions and power bills</title>
-  <meta name="description" content="Master-planning software that helps energy-intensive plants prioritize a build-out and cut more than 10% off future power bills.">
-  <meta name="theme-color" content="#f2f4f1">
-  <meta property="og:title" content="Power bills going up and thinking about a facility expansion?">
-  <meta property="og:description" content="Master-planning software that helps you prioritize the build-out and cut more than 10% off future power bills.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.coherencepower.com/">
-  <meta property="og:image" content="https://www.coherencepower.com/assets/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://www.coherencepower.com/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<title>Coherence Power: turn energy management into bankable revenue</title>
+<meta name="claude:search" content="A pre-launch landing page for Coherence Power, engineering software for system-wide power coordination for OEMs of modular water and chemical processing systems. Visitors drag a flexible-capacity slider on a sample day of process load, on-site generation and storage, read pilot results, and apply for early access. Deep teal hero band over warm paper.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn energy management into bankable revenue. Early access for OEMs of modular water and chemical processing systems.">
+<meta name="theme-color" content="#14171a">
+<meta property="og:title" content="Turn energy management into bankable revenue">
+<meta property="og:description" content="A digital twin of your system, in your engineering workflow and on your operators’ SCADA screen. Apply for early access.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.coherencepower.com/">
+<meta property="og:image" content="https://www.coherencepower.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.coherencepower.com/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./page.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav">
-      <span class="brand">
-        <svg viewBox="0 0 34 22" fill="none" aria-hidden="true">
-          <path d="M1 11c4-9 8-9 12 0s8 9 12 0 6-7 8-4" stroke-width="2.2" stroke-linecap="round" style="stroke: var(--blue)"/>
-          <path d="M1 15c4-9 8-9 12 0s8 9 12 0 6-7 8-4" stroke-width="2.2" stroke-linecap="round" style="stroke: var(--ink)"/>
-        </svg>
-        Coherence Power
-      </span>
+
+<div class="band">
+  <canvas class="band__night" aria-hidden="true"></canvas>
+  <div class="band__grain" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="container nav__in">
+      <a class="wordmark" href="#top">Coherence Power</a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#results">Pilot results</a>
+        <a href="#how">How it works</a>
+        <a class="btn btn--small" href="#apply"><span class="long">Apply for early access</span><span class="short">Apply</span></a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <h1 id="hero-title">Power bills going up and thinking about a facility expansion?</h1>
-        <p class="hero-lead">Our master-planning software helps you prioritize the build-out and cut more than 10% off future power bills (see the <a href="#case-studies">case studies</a> for details). We build energy digital twins of your assets for immediate ROI, often without any new metering involved.</p>
-
-        <div class="cta">
-          <a class="btn btn--primary" href="mailto:info@coherencepower.com?subject=Demo%20request" data-demo>Book a demo</a>
-          <p>A 30-minute call with one of our engineers about your plant and your power bill.</p>
+  <main id="top">
+    <section class="container hero" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <h1 id="hero-title">Turn energy management into bankable revenue</h1>
+        <div class="hero__side">
+          <div class="actions">
+            <a class="btn btn--primary" href="#apply">Apply for early access</a>
+            <a class="textlink" href="#results">See the pilot results</a>
+          </div>
         </div>
-
-        <section class="verticals" id="case-studies" aria-labelledby="verticals-title">
-          <h2 id="verticals-title">Research and case studies by industry</h2>
-          <ul class="vcards">
-            <li class="vcard">
-              <a href="https://doi.org/10.1021/acssuschemeng.4c06353" target="_blank" rel="noopener" aria-label="Advanced filtration case study: ACS Sustainable Chemistry &amp; Engineering, 2024 (opens in a new tab)">
-                <span class="vcard-name">Advanced filtration</span>
-                <svg class="vcard-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg>
-              </a>
-            </li>
-            <li class="vcard">
-              <a href="https://doi.org/10.1021/acs.est.4c09773" target="_blank" rel="noopener" aria-label="Wastewater treatment case study: Environmental Science &amp; Technology, 2025 (opens in a new tab)">
-                <span class="vcard-name">Wastewater treatment</span>
-                <svg class="vcard-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg>
-              </a>
-            </li>
-            <li class="vcard">
-              <a href="https://doi.org/10.1038/s44221-024-00316-4" target="_blank" rel="noopener" aria-label="Water distribution case study: Nature Water, 2024 (opens in a new tab)">
-                <span class="vcard-name">Water distribution</span>
-                <svg class="vcard-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg>
-              </a>
-            </li>
-            <li class="vcard vcard--soon"><div><span class="vcard-name">Chemical processing</span><span class="vcard-meta">(Coming soon)</span></div></li>
-            <li class="vcard vcard--soon"><div><span class="vcard-name">Food and beverage</span><span class="vcard-meta">(Coming soon)</span></div></li>
-            <li class="vcard vcard--soon"><div><span class="vcard-name">Cold storage</span><span class="vcard-meta">(Coming soon)</span></div></li>
-          </ul>
-        </section>
       </div>
+
+      <figure class="instrument" aria-labelledby="inst-title">
+        <div class="instrument__head">
+          <span class="instrument__title" id="inst-title">One day at a sample site</span>
+          <button class="motion" type="button" aria-pressed="false"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span>Pause animation</span></button>
+        </div>
+        <div class="bed">
+          <svg class="chart" viewBox="0 0 1200 220" preserveAspectRatio="none" role="img" aria-label="Sample site over 24 hours: process load, on-site generation and storage, with the 16:00 to 21:00 peak tariff window shaded."><rect class="peak" x="797.3" y="8" width="246.7" height="178.0"/><text class="t-peak" x="920.7" y="24.0" text-anchor="middle">Peak tariff</text><line class="zero" x1="8" y1="135.6" x2="1192" y2="135.6"/><line class="axis" x1="8" y1="186" x2="1192" y2="186"/><text x="8.0" y="210" text-anchor="start">00:00</text><text x="304.0" y="210" text-anchor="middle">06:00</text><text x="600.0" y="210" text-anchor="middle">12:00</text><text x="896.0" y="210" text-anchor="middle">18:00</text><text x="1192.0" y="210" text-anchor="end">24:00</text><path class="s-gen" d="M8.0 135.6L32.7 135.6L57.3 135.6L82.0 135.6L106.7 135.6L131.3 135.6L156.0 135.6L180.7 135.6L205.3 135.5L230.0 135.4L254.7 135.3L279.3 135.0L304.0 134.5L328.7 133.8L353.3 132.6L378.0 130.9L402.7 128.5L427.3 125.3L452.0 121.3L476.7 116.6L501.3 111.5L526.0 106.3L550.7 101.5L575.3 97.6L600.0 95.0L624.7 94.1L649.3 95.0L674.0 97.6L698.7 101.5L723.3 106.3L748.0 111.5L772.7 116.6L797.3 121.3L822.0 125.3L846.7 128.5L871.3 130.9L896.0 132.6L920.7 133.8L945.3 134.5L970.0 135.0L994.7 135.3L1019.3 135.4L1044.0 135.5L1068.7 135.6L1093.3 135.6L1118.0 135.6L1142.7 135.6L1167.3 135.6L1192.0 135.6"/><path class="s-proc" d="M8.0 75.6L32.7 76.3L57.3 76.8L82.0 77.2L106.7 77.6L131.3 77.7L156.0 77.8L180.7 77.7L205.3 77.6L230.0 77.2L254.7 76.8L279.3 76.3L304.0 75.6L328.7 74.9L353.3 74.1L378.0 73.2L402.7 72.3L427.3 71.4L452.0 70.4L476.7 69.4L501.3 68.5L526.0 67.6L550.7 66.7L575.3 65.8L600.0 65.1L624.7 64.3L649.3 63.5L674.0 62.5L698.7 61.2L723.3 59.5L748.0 57.1L772.7 54.0L797.3 50.4L822.0 46.8L846.7 43.7L871.3 41.7L896.0 41.4L920.7 43.1L945.3 46.4L970.0 50.8L994.7 55.7L1019.3 60.4L1044.0 64.5L1068.7 67.8L1093.3 70.3L1118.0 72.2L1142.7 73.6L1167.3 74.7L1192.0 75.5"/><path class="s-store" d="M8.0 135.6L32.7 135.6L57.3 135.6L82.0 135.6L106.7 135.6L131.3 135.6L156.0 135.6L180.7 135.6L205.3 135.6L230.0 135.6L254.7 135.6L279.3 135.6L304.0 135.6L328.7 135.6L353.3 135.6L378.0 135.6L402.7 135.6L427.3 135.6L452.0 135.6L476.7 135.6L501.3 135.6L526.0 135.6L550.7 135.6L575.3 135.6L600.0 135.6L624.7 135.6L649.3 135.6L674.0 135.6L698.7 135.6L723.3 135.6L748.0 135.6L772.7 135.6L797.3 135.6L822.0 135.6L846.7 135.6L871.3 135.6L896.0 135.6L920.7 135.6L945.3 135.6L970.0 135.6L994.7 135.6L1019.3 135.6L1044.0 135.6L1068.7 135.6L1093.3 135.6L1118.0 135.6L1142.7 135.6L1167.3 135.6L1192.0 135.6"/><text class="t-proc" x="8" y="66.3">Process load</text><text class="t-gen" x="529.9" y="94.3" text-anchor="end">On-site generation</text><text class="t-store" x="205.3" y="152.6" text-anchor="middle">Storage</text></svg>
+        </div>
+        <div class="controls">
+          <div>
+            <label class="controls__label" for="cap"><span>Flexible capacity</span><output id="cap-val" for="cap">0%</output></label>
+            <input class="fader" id="cap" type="range" min="0" max="100" step="5" value="0" aria-describedby="cap-out" style="--fill:0%">
+          </div>
+          <p class="readout" id="cap-out" aria-live="polite"><b>5.0 MW</b><span>billed power during peak price hours</span></p>
+        </div>
+      </figure>
     </section>
   </main>
+</div>
 
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <p>Our models come out of Stanford and U.S. Department of Energy research.</p>
-      <p>&copy; <span data-year>2026</span> Coherence Power, Palo Alto, California &middot; <a href="mailto:info@coherencepower.com">info@coherencepower.com</a></p>
+<section class="section" id="results" aria-labelledby="results-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="results-title">Pilot results</h2>
     </div>
-  </footer>
+    <ul class="stats">
+      <li data-reveal style="--i:0"><b>10 to 20%</b><span class="what">Power cost savings</span></li>
+      <li data-reveal style="--i:1"><b>2 to 10%</b><span class="what">Margin uplift</span></li>
+      <li data-reveal style="--i:2"><b>38%</b><span class="what">IRR on new capital projects</span></li>
+    </ul>
+  </div>
+</section>
 
-  <!-- Demo request. Without JS (or before the form ID is injected) the buttons fall back to email. -->
-  <dialog class="demo" id="demo" aria-labelledby="demo-title">
-    <!-- action placeholder is replaced with the FORMSPREE_FORM_ID secret at deploy (.github/workflows/pages.yml) -->
-    <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-demo-form>
-      <div class="demo-head">
-        <h2 id="demo-title">Book a demo</h2>
-        <button class="demo-close" type="button" aria-label="Close" data-demo-close>
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
-        </button>
-      </div>
-      <p class="demo-intro">We'll email you within two business days to find a time.</p>
+<section class="section how" id="how" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="how-title">How it works</h2>
+    </div>
+    <ol class="steps">
+      <li data-reveal style="--i:0">We build a digital twin of your system, without installing new monitoring.</li>
+      <li data-reveal style="--i:1">We integrate the twin into your existing engineering workflow.</li>
+      <li data-reveal style="--i:2">We put the twin on a SCADA screen for your operators.</li>
+    </ol>
+    <p class="pay">Priced on results: we win when you see verified savings.</p>
+  </div>
+</section>
+
+<section class="section apply" id="apply" aria-labelledby="apply-title">
+  <div class="container">
+    <h2 id="apply-title">Apply for early access</h2>
+    <form class="form" action="https://formspree.io/f/YOUR_FORM_ID"
+      method="POST"
+      data-endpoint="https://formspree.io/f/YOUR_FORM_ID" novalidate>
+      <input type="hidden" name="_subject" value="Early access application">
       <div class="field">
-        <label for="f-name">Name</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" required>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" enterkeyhint="next" aria-describedby="name-status">
+        <p class="status" id="name-status" aria-live="polite"></p>
       </div>
       <div class="field">
-        <label for="f-email">Work email</label>
-        <input id="f-email" name="email" type="email" autocomplete="email" required>
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" autocapitalize="off" required aria-required="true" enterkeyhint="send" placeholder="you@company.com" aria-describedby="email-status">
+        <p class="status" id="email-status" aria-live="polite"></p>
       </div>
-      <div class="field">
-        <label for="f-company">Company or facility</label>
-        <input id="f-company" name="company" type="text" autocomplete="organization">
-      </div>
-      <div class="field">
-        <label for="f-goal">What are you working on?</label>
-        <select id="f-goal" name="goal">
-          <option value="">Select one</option>
-          <option>Cutting energy costs</option>
-          <option>Planning an expansion</option>
-          <option>Both</option>
-          <option>Something else</option>
-        </select>
-      </div>
-      <input type="hidden" name="_subject" value="Demo request: coherencepower.com">
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
-      <button class="btn btn--primary" type="submit">Request a demo</button>
-      <p class="form-status" role="status" aria-live="polite"></p>
+      <button class="btn btn--primary" type="submit">Apply</button>
+      <p class="status form__note" id="form-status" aria-live="polite"></p>
     </form>
-  </dialog>
+  </div>
+</section>
 
-  <script src="main.js" defer></script>
+<footer class="foot">
+  <div class="container foot__row">
+    <span>© 2026 Coherence Power</span>
+  </div>
+</footer>
+
+<script src="./model.js"></script>
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  // grain tile, generated
+  const g = document.createElement('canvas'); g.width = g.height = 160;
+  const gx = g.getContext('2d'), im = gx.createImageData(160, 160);
+  for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  gx.putImageData(im, 0, 0);
+  document.documentElement.style.setProperty('--grain', `url(${g.toDataURL()})`);
+
+  // the instrument, drawn at its real width
+  const chart = document.querySelector('.chart'), fader = document.getElementById('cap');
+  const val = document.getElementById('cap-val'), share = document.querySelector('#cap-out b');
+  let cur = fader.value / 100, raf = 0;
+  const draw = (c) => {
+    const W = Math.round(chart.clientWidth), H = Math.round(chart.clientHeight);
+    if (!W) return;
+    chart.setAttribute('viewBox', `0 0 ${W} ${H}`); chart.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    chart.innerHTML = CP.svg(c, W, H);
+    share.textContent = CP.billedMW(c);
+  };
+  const ro = new ResizeObserver(() => draw(cur)); ro.observe(chart);
+  fader.addEventListener('input', () => {
+    const target = fader.value / 100;
+    fader.style.setProperty('--fill', fader.value + '%'); val.textContent = fader.value + '%';
+    cancelAnimationFrame(raf);
+    if (reduce) { cur = target; draw(cur); return; }
+    const from = cur, t0 = performance.now();
+    const step = (t) => { const k = Math.min(1, (t - t0) / 420), e = 1 - Math.pow(1 - k, 3); cur = from + (target - from) * e; draw(cur); if (k < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  });
+
+  /* The contour field below is adapted from Isobar (github.com/ham7a311/Vitrine), used under this licence:
+
+MIT License
+
+Copyright (c) 2026 Hamza Al-Bulushi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  */
+  // the band: the site's load drawn as a contour field, calmer as flexible capacity rises
+  const cv = document.querySelector('.band__night'), cx = cv.getContext('2d'), band = cv.parentElement;
+  const steel = css('--color-contour'), dawnCore = css('--color-dawn-core');
+  const noise = (() => {
+    const perm = new Uint8Array(512); let sd = 7; const rand = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    const p = Array.from({ length: 256 }, (_, i) => i).sort(() => rand() - 0.5);
+    for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+    const gr = new Float32Array(256).map(() => rand()), fade = (t) => t * t * (3 - 2 * t);
+    return (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      const A = gr[perm[(xi & 255) + perm[yi & 255]]], B = gr[perm[((xi + 1) & 255) + perm[yi & 255]]], C = gr[perm[(xi & 255) + perm[(yi + 1) & 255]]], D = gr[perm[((xi + 1) & 255) + perm[(yi + 1) & 255]]];
+      const u = fade(xf), v = fade(yf); return A + (B - A) * u + (C - A) * v + (A - B - C + D) * u * v; };
+  })();
+  const CELL = 14, LEVELS = 15;
+  let W = 0, H = 0, cols = 0, rows = 0, field = new Float32Array(0);
+  let running = !reduce, visible = true, frame = 0, t = 30, prev = 0, last = 0;
+  const mouse = { x: -1e4, y: -1e4, s: 0, target: 0 };
+  const size = () => { const r = Math.min(devicePixelRatio || 1, 2); W = band.clientWidth; H = band.clientHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0); cols = Math.ceil(W / CELL) + 1; rows = Math.ceil(H / CELL) + 1; field = new Float32Array(cols * rows); };
+  const paint = () => {
+    // as flexible capacity rises, the field settles into one basin: the operating optimum
+    const calm = cur, sc = 0.0028, rough = 0.34 * (1 - 0.9 * calm), fine = 0.12 * (1 - calm);
+    const k = Math.pow(calm, 1.3) * 0.9, ox = W < 720 ? W * 0.86 : W * 0.5, oy = W < 720 ? H * 0.34 : H * 0.2, reach = Math.max(W, H) * 0.7 * (1 + 0.03 * Math.sin(t * 0.4));
+    let lo = Infinity, hi = -Infinity;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const x = i * CELL, y = j * CELL, dx0 = x - ox, dy0 = y - oy;
+      const bowl = Math.min(1, Math.sqrt(dx0 * dx0 + dy0 * dy0) / reach);
+      let v = (noise(x * sc + t * 0.016, y * sc - t * 0.01) * 0.62 + noise(x * sc * 2.1 - t * 0.02, y * sc * 2.1 + 40) * rough + noise(x * sc * 4.3, y * sc * 4.3 + t * 0.03) * fine) * (1 - k) + bowl * k;
+      if (mouse.s > 0.001) { const dx = x - mouse.x, dy = y - mouse.y; v += Math.exp(-(dx * dx + dy * dy) / 9000) * 0.3 * mouse.s; }
+      field[j * cols + i] = v; if (v < lo) lo = v; if (v > hi) hi = v;
+    }
+    cx.clearRect(0, 0, W, H); cx.strokeStyle = steel; cx.lineCap = 'round';
+    for (let L = 1; L < LEVELS; L++) {
+      const iso = lo + ((hi - lo) * L) / LEVELS, major = L % 5 === 0;
+      cx.globalAlpha = (major ? 0.3 : 0.11) + k * 0.06; cx.lineWidth = major ? 1.2 : 0.8; cx.beginPath();
+      for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+        const A = field[j * cols + i], B = field[j * cols + i + 1], C = field[(j + 1) * cols + i + 1], D = field[(j + 1) * cols + i];
+        const idx = (A > iso ? 8 : 0) | (B > iso ? 4 : 0) | (C > iso ? 2 : 0) | (D > iso ? 1 : 0);
+        if (idx === 0 || idx === 15) continue;
+        const x = i * CELL, y = j * CELL, f = (p, q) => (iso - p) / (q - p || 1e-6);
+        const tp = [x + CELL * f(A, B), y], rt = [x + CELL, y + CELL * f(B, C)], bt = [x + CELL * f(D, C), y + CELL], lf = [x, y + CELL * f(A, D)];
+        const seg = (p, q) => { cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); };
+        switch (idx) { case 1: case 14: seg(lf, bt); break; case 2: case 13: seg(bt, rt); break; case 3: case 12: seg(lf, rt); break; case 4: case 11: seg(tp, rt); break; case 6: case 9: seg(tp, bt); break; case 7: case 8: seg(lf, tp); break; case 5: seg(lf, tp); seg(bt, rt); break; case 10: seg(tp, rt); seg(lf, bt); break; }
+      }
+      cx.stroke();
+    }
+    if (k > 0.05) { // the optimum, lit as the field converges on it
+      const r = 10 + 6 * Math.sin(t * 0.8), g = cx.createRadialGradient(ox, oy, 0, ox, oy, 90);
+      g.addColorStop(0, dawnCore); g.addColorStop(1, 'transparent');
+      cx.globalAlpha = k; cx.fillStyle = g; cx.beginPath(); cx.arc(ox, oy, 90, 0, 6.29); cx.fill();
+      cx.strokeStyle = dawnCore; cx.lineWidth = 1.25; cx.beginPath(); cx.arc(ox, oy, r + 14, 0, 6.29); cx.stroke();
+    }
+    cx.globalAlpha = 1;
+    band.style.setProperty('--dawn', (0.35 + 0.4 * calm).toFixed(3));
+  };
+  const loop = (now) => {
+    if (!running || !visible) { frame = 0; return; }
+    frame = requestAnimationFrame(loop);
+    mouse.s += (mouse.target - mouse.s) * 0.08;
+    if (now - last < 50) return; // about 20 frames a second is enough for a slow field
+    t += Math.min(0.1, (now - (prev || now)) / 1000) * (1 - 0.5 * cur); prev = now; last = now; paint();
+  };
+  const start = () => { if (!frame && running && visible) { prev = 0; frame = requestAnimationFrame(loop); } };
+  size(); paint();
+  new ResizeObserver(() => { size(); paint(); }).observe(band);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(band);
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('pointermove', (e) => { const r = band.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.target = mouse.x >= 0 && mouse.y >= 0 && mouse.x <= r.width && mouse.y <= r.height ? 1 : 0; }, { passive: true });
+  fader.addEventListener('input', () => { if (!frame) setTimeout(paint, 450); });
+  const btn = document.querySelector('.motion'), label = btn.querySelector('span');
+  btn.addEventListener('click', () => { running = !running; btn.setAttribute('aria-pressed', String(!running)); label.textContent = running ? 'Pause animation' : 'Play animation'; start(); });
+  start();
+
+  // the one reveal
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+  // apply: name and work email only
+  const free = /@(gmail|googlemail|yahoo|hotmail|outlook|live|icloud|me|aol|proton|protonmail|gmx)\./i;
+  const form = document.querySelector('form[data-endpoint]');
+  const say = (id, msg, bad) => { const p = document.getElementById(id); p.textContent = msg; p.classList.toggle('is-error', !!bad); };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.name.value.trim(), email = form.email.value.trim();
+    let first = null;
+    const nOk = name.length > 1; form.name.setAttribute('aria-invalid', String(!nOk)); say('name-status', nOk ? '' : 'Enter your name.', !nOk); if (!nOk) first = form.name;
+    let eMsg = ''; if (!email || !form.email.checkValidity()) eMsg = 'Enter an email address, such as name@company.com.'; else if (free.test(email)) eMsg = 'Use your company email address, so we can see which OEM you work for.';
+    form.email.setAttribute('aria-invalid', String(!!eMsg)); say('email-status', eMsg, !!eMsg); if (eMsg && !first) first = form.email;
+    if (first) { first.focus(); return; }
+    if (!form.dataset.endpoint || form.dataset.endpoint.includes('YOUR_' + 'FORM_ID') /* split so the deploy step's replace leaves it alone */) { say('form-status', 'Nothing was sent. This form is not connected yet.'); return; }
+    const b = form.querySelector('button'); b.setAttribute('aria-busy', 'true'); b.disabled = true;
+    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then((r) => { if (!r.ok) throw 0; form.innerHTML = '<p class="form__done" role="status"></p>'; form.firstChild.textContent = 'Thanks, ' + name.split(' ')[0] + '. We will reply to ' + email + '.'; })
+      .catch(() => { say('form-status', 'Your application did not go through. Try again in a minute.', true); b.removeAttribute('aria-busy'); b.disabled = false; });
+  });
+}
+</script>
 </body>
 </html>

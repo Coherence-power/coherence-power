@@ -1,16 +1,21 @@
 # Coherence Power
 
-Landing page for Coherence Power: one page with a "Book a demo" button.
+Pre-launch landing page for Coherence Power: one page whose action is "Apply for early access".
 
-- The live site is the files at the repo root: `index.html`, `styles.css`, `main.js`, `404.html`, `assets/`, `CNAME`. Only these are published. `_config.yml` keeps `archive/`, `docs/` and this README out of a branch-based Pages build, and `.github/workflows/pages.yml` uploads only these files.
-- `archive/` is the previous multi-page site (cost map, how it works, planning method, research). It is kept for reference and is **not** deployed, so none of its pages are reachable from coherencepower.com. To bring a page back, copy it to the repo root.
-- `docs/` holds the design system and content notes.
+- The live site is the files at the repo root: `index.html`, `page.css`, `tokens.css`, `base.css`, `fonts.css`, `model.js`, `fonts/`, `404.html`, `assets/`, `CNAME`. Only these are published. `_config.yml` keeps `archive/`, `docs/` and this README out of a branch-based Pages build, and `.github/workflows/pages.yml` uploads only these files.
+- `archive/` holds earlier versions and is **not** deployed. `archive/landing-2026-11/` is the previous "Book a demo" page; the rest is the older multi-page site. To bring a page back, copy it to the repo root.
+- `docs/` holds the earlier design system and content notes.
 
-## Book a demo
+## The page
 
-The button opens a short form (name, work email, company) that posts to Formspree. The form ID comes from the `FORMSPREE_FORM_ID` repo secret and is injected into `index.html` by the deploy workflow. Without JavaScript, or when previewing locally, the button falls back to an email to info@coherencepower.com.
+- `index.html` is generated from a template with the sample-site chart drawn in at build time, so the hero reads with JavaScript off. It holds the page's script.
+- `model.js` is the sample site (process load, on-site generation, storage) behind the chart and the flexible-capacity slider. The MW readout is a placeholder scale from 5 MW to 0.5 MW until a real site model replaces it.
+- The hero background is a contour field adapted from Isobar (github.com/ham7a311/Vitrine, MIT). The licence notice is in the script in `index.html`; keep it there.
+- Fonts (Instrument Sans, Figtree) are self-hosted in `fonts/`.
 
-To send people to a scheduling link (Calendly, Cal.com, HubSpot) instead, change the `href` marked `data-demo` in `index.html` to the booking URL and remove the `data-demo` attribute.
+## Apply for early access
+
+The form (name and work email) posts to Formspree. The form ID comes from the `FORMSPREE_FORM_ID` repo secret and is injected into `index.html` by the deploy workflow; the page uses the same secret as the previous "Book a demo" form, so submissions land in the same Formspree form. When previewing locally the ID is still the placeholder and the form says that nothing was sent.
 
 ## Preview locally
 
