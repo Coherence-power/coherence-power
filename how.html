@@ -33,21 +33,21 @@
     <section class="scene scene--intro" data-scene="0" aria-labelledby="how-title">
       <div class="container scene__in">
         <h1 id="how-title">How it works</h1>
-        <p class="basis">Based on <a href="https://we3lab.stanford.edu/research/flexibility.html">decades of research</a> funded by the Department of Energy and supported by industrial partners.</p>
+        <p class="basis">Based on <a href="https://we3lab.stanford.edu/research/flexibility.html">a decade of research</a> funded by the Department of Energy and supported by industrial partners.</p>
       </div>
     </section>
       <section class="scene" data-scene="1" aria-labelledby="s1-title">
         <div class="container scene__in">
           <span class="scene__icon"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="12" height="22" rx="2"/><path d="M18 14h8v10h6M6 30h28M10 14h4M10 19h4"/><circle cx="31" cy="20" r="4"/></svg></span>
           <h2 id="s1-title">Model your system</h2>
-          <p>We build a digital twin of your system and validate it against your utility bills. No expensive monitoring to install, and no hours digging through messy data.</p>
+          <p>We build a digital twin of your system and validate it against your past utility bills. No expensive monitoring to install, and no hours digging through messy data.</p>
         </div>
       </section>
       <section class="scene" data-scene="2" aria-labelledby="s2-title">
         <div class="container scene__in">
           <span class="scene__icon"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="22" height="26" rx="2"/><path d="M12 14h12M12 19h12M12 24h7"/><path d="M28 30l6-14 2 1-6 14-3 1z"/></svg></span>
           <h2 id="s2-title">Engineer with it</h2>
-          <p>We integrate the digital twin into your existing workflows. Our team helps with the integration and handles software maintenance.</p>
+          <p>We integrate the digital twin into your existing workflows. Our engineers will integrate tool calls into anything from Excel workbooks to HPC pipelines and maintain the model.</p>
         </div>
       </section>
       <section class="scene" data-scene="3" aria-labelledby="s3-title">
@@ -166,7 +166,7 @@
           cx.globalAlpha = deploy * (1 - close) * 0.6; cx.strokeStyle = ink; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(px(head), Y0); cx.lineTo(px(head), Y1); cx.stroke();
         }
         cx.globalAlpha = 0.85; cx.fillStyle = ink; cx.font = '500 13px Figtree, sans-serif'; cx.textBaseline = 'bottom'; cx.textAlign = 'left';
-        cx.fillText('Your operating policy', X0, Y0 - 8);
+        cx.fillText('Facility aggregate power', X0, Y0 - 8);
         cx.globalAlpha = 1;
       };
       const loop = (now) => {
