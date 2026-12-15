@@ -8,6 +8,9 @@
 /* Hallmark · waive 79 · the team banner is short by design and the people list follows it · team.html has no hero visual to grow */
 /* Hallmark · waive 78 · on team.html the names are h2 under the page title and set at item-title size · each name is a list item, not a section head */
 /* Hallmark · dismissed 40 · the disabled button is a non-interactive state, exempt from text contrast, and still differs in fill, ink and cursor */
+/* Hallmark · waive 62 · the founder asked for each bio to stay hidden until its card is opened · with scripting off every bio shows under its name */
+/* Hallmark · waive 39b · each card name is a button whose hit area is the whole card · far above 44px */
+/* Hallmark · waive 81 · Ben Mucsi's photo is on its way from the founder · his initials hold the slot */
 @import url("./fonts.css");
 @import url("./tokens.css");
 @import url("./base.css");
@@ -185,8 +188,8 @@ body.dark .foot__row { color: var(--color-band-ink-2); }
 .card__photo span { font-size: var(--text-section); margin: auto; }
 .card__photo.portrait { display: grid; }
 .card__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-md) var(--space-lg); }
-.card h2 { font-size: var(--text-xl); line-height: 1.2; margin: 0; min-width: 0; overflow-wrap: break-word; }
-.card__btn { all: unset; cursor: pointer; }
+.card h2 { font-size: var(--text-lg); line-height: 1.2; margin: 0; min-width: 0; overflow-wrap: break-word; }
+.card__btn { all: unset; cursor: pointer; white-space: nowrap; }
 .card__btn::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 .card__btn:focus-visible::after { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 .card__in { position: relative; z-index: 4; display: grid; place-items: center; width: 44px; height: 44px; margin-right: calc(-1 * var(--space-xs)); border-radius: var(--radius-part); color: var(--color-ink-2); }
