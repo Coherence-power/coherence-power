@@ -39,7 +39,7 @@ p { color: var(--color-muted); font-size: 1.0625rem; line-height: 1.6; }
 .textlink:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-part); transition: none; }
 
 /* the band: the hour drawn as light, nav and hero on it */
-.band { --color-accent: var(--color-band-ink); --color-accent-ink: var(--color-band); --dawn: 0.55; position: relative; isolation: isolate; overflow: clip; color: var(--color-band-ink); background: var(--color-band); }
+.band { --color-accent: var(--color-band-ink); --color-accent-ink: var(--color-band); --dawn: 0.55; position: relative; isolation: isolate; color: var(--color-band-ink); background: var(--color-band); }
 .band::before { content: ""; position: absolute; inset: auto 0 0 0; height: 80%; z-index: -2; background: radial-gradient(55% 70% at 72% 100%, var(--color-dawn), transparent 72%); opacity: var(--dawn); transition: opacity var(--dur-long) var(--ease-in-out); pointer-events: none; }
 .band__night { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
 .bed { position: relative; }
@@ -134,7 +134,7 @@ p { color: var(--color-muted); font-size: 1.0625rem; line-height: 1.6; }
 .basis a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 /* how it works: one morphing field behind full-screen scenes */
 body.dark { background: var(--color-band); color: var(--color-band-ink); }
-body.dark .band { background: transparent; z-index: 1; }
+body.dark .band { background: transparent; z-index: 2; }
 body.dark .band::before { display: none; }
 .morph { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .howdark { position: relative; z-index: 1; }
