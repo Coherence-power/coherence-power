@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Team: Coherence Power</title>
+<title>Who we are: Coherence Power</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The team behind Coherence Power: Akshay Rao, Ben Mucsi and Meagan Mauter.">
+<meta name="description" content="The scientists and engineers behind Coherence Power: Akshay Rao, Ben Mucsi and Meagan Mauter.">
 <meta name="theme-color" content="#14171a">
 <link rel="canonical" href="https://www.coherencepower.com/team.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -20,22 +20,44 @@
         <a class="btn btn--small" href="index.html#apply">Book a demo</a>
         <div class="menu">
           <button class="menu__btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Menu</span></button>
-          <ul class="menu__list" id="site-menu" hidden><li><a href="index.html#results">Pilot results</a></li><li><a href="how.html">How it works</a></li><li><a href="team.html" aria-current="page">Team</a></li></ul>
+          <ul class="menu__list" id="site-menu" hidden><li><a href="index.html#results">Pilot results</a></li><li><a href="how.html">How it works</a></li><li><a href="team.html" aria-current="page">Who we are</a></li></ul>
         </div>
       </nav>
     </div>
   </header>
   <div class="container page-head">
-    <h1>Team</h1>
+    <h1>Who we are</h1>
+    <p class="page-lead">We are scientists and engineers who have spent over a decade trying to make clean energy and water reliable and affordable. Now we’re taking that technology and know‑how out of the lab.</p>
   </div>
 </div>
 
 <main class="section">
   <div class="container">
-    <ul class="people">
-      <li><div class="portrait" data-slot><img src="assets/team/akshay-rao.jpg" alt="Akshay Rao" width="160" height="160" ><span aria-hidden="true">AR</span></div><div class="person"><h2>Dr. Akshay Rao</h2><p>Stanford PhD in process engineering; eight years building energy flexibility controls in lab and pilot settings.</p></div></li>
-      <li><div class="portrait" data-slot><img src="assets/team/ben-mucsi.jpg" alt="Ben Mucsi" width="160" height="160" ><span aria-hidden="true">BM</span></div><div class="person"><h2>Ben Mucsi</h2><p>Grid engineer turned consultant; championed industrial flexibility solutions around the world.</p></div></li>
-      <li><div class="portrait" data-slot><img src="assets/team/meagan-mauter.jpg" alt="Meagan Mauter" width="160" height="160" ><span aria-hidden="true">MM</span></div><div class="person"><h2>Prof. Meagan Mauter</h2><p>Stanford professor; founder and research director of the National Alliance for Water Innovation.</p></div></li>
+    <ul class="cards">
+      <li class="card">
+        <div class="card__photo portrait" data-slot><img src="assets/team/akshay-rao.jpg" alt="Akshay Rao" width="320" height="320"><span aria-hidden="true">AR</span></div>
+        <div class="card__row">
+          <h2><button class="card__btn" type="button" aria-expanded="false" aria-controls="bio-ar">Dr. Akshay Rao</button></h2>
+          
+        </div>
+        <p class="card__bio" id="bio-ar">Stanford PhD in process engineering; eight years building energy flexibility controls in lab and pilot settings.</p>
+      </li>
+      <li class="card">
+        <div class="card__photo portrait" data-slot><img src="assets/team/ben-mucsi.jpg" alt="Ben Mucsi" width="320" height="320"><span aria-hidden="true">BM</span></div>
+        <div class="card__row">
+          <h2><button class="card__btn" type="button" aria-expanded="false" aria-controls="bio-bm">Ben Mucsi</button></h2>
+          
+        </div>
+        <p class="card__bio" id="bio-bm">Grid engineer turned consultant; championed industrial flexibility solutions around the world.</p>
+      </li>
+      <li class="card">
+        <div class="card__photo portrait" data-slot><img src="assets/team/meagan-mauter.jpg" alt="Meagan Mauter" width="320" height="320"><span aria-hidden="true">MM</span></div>
+        <div class="card__row">
+          <h2><button class="card__btn" type="button" aria-expanded="false" aria-controls="bio-mm">Prof. Meagan Mauter</button></h2>
+          
+        </div>
+        <p class="card__bio" id="bio-mm">Stanford professor; founder and research director of the National Alliance for Water Innovation.</p>
+      </li>
     </ul>
   </div>
 </main>
@@ -70,6 +92,19 @@
     addEventListener('resize', () => set(+map.dataset.step), { passive: true });
     map.closest('.flowpage').classList.add('is-live');
     set(1);
+  }
+  // who we are: a card opens forward to show its description; one open at a time
+  const cards = document.querySelector('.cards');
+  if (cards) {
+    cards.classList.add('is-live');
+    const close = (b) => { b.setAttribute('aria-expanded', 'false'); b.closest('.card').classList.remove('is-open'); };
+    cards.querySelectorAll('.card__btn').forEach((b) => b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      cards.querySelectorAll('.card__btn[aria-expanded="true"]').forEach(close);
+      if (open) { b.setAttribute('aria-expanded', 'true'); b.closest('.card').classList.add('is-open'); }
+    }));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cards.querySelectorAll('.card__btn[aria-expanded="true"]').forEach((b) => { close(b); b.focus(); }); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.card')) cards.querySelectorAll('.card__btn[aria-expanded="true"]').forEach(close); });
   }
   // a photo that is not there yet leaves the initials showing
   document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });

@@ -20,7 +20,7 @@
         <a class="btn btn--small" href="index.html#apply">Book a demo</a>
         <div class="menu">
           <button class="menu__btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Menu</span></button>
-          <ul class="menu__list" id="site-menu" hidden><li><a href="index.html#results">Pilot results</a></li><li><a href="how.html" aria-current="page">How it works</a></li><li><a href="team.html">Team</a></li></ul>
+          <ul class="menu__list" id="site-menu" hidden><li><a href="index.html#results">Pilot results</a></li><li><a href="how.html" aria-current="page">How it works</a></li><li><a href="team.html">Who we are</a></li></ul>
         </div>
       </nav>
     </div>
@@ -212,6 +212,19 @@
     addEventListener('resize', () => set(+map.dataset.step), { passive: true });
     map.closest('.flowpage').classList.add('is-live');
     set(1);
+  }
+  // who we are: a card opens forward to show its description; one open at a time
+  const cards = document.querySelector('.cards');
+  if (cards) {
+    cards.classList.add('is-live');
+    const close = (b) => { b.setAttribute('aria-expanded', 'false'); b.closest('.card').classList.remove('is-open'); };
+    cards.querySelectorAll('.card__btn').forEach((b) => b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      cards.querySelectorAll('.card__btn[aria-expanded="true"]').forEach(close);
+      if (open) { b.setAttribute('aria-expanded', 'true'); b.closest('.card').classList.add('is-open'); }
+    }));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cards.querySelectorAll('.card__btn[aria-expanded="true"]').forEach((b) => { close(b); b.focus(); }); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.card')) cards.querySelectorAll('.card__btn[aria-expanded="true"]').forEach(close); });
   }
   // a photo that is not there yet leaves the initials showing
   document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
