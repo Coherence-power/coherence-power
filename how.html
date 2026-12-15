@@ -112,7 +112,7 @@
         const Y0 = phone ? 112 : (H - tall) / 2 + 12, Y1 = phone ? Y0 + Math.min(H * 0.26, 240) : Y0 + tall;
         const px = (x) => X0 + x * (X1 - X0), py = (v) => Y1 - v * (Y1 - Y0);
         const design = ease(0.15, 1.1, u), deploy = ease(1.05, 1.9, u), close = ease(2.1, 2.9, u);
-        // the close: the same day as the home page, grid draw without flexibility (baseline) and with it (the policy)
+        // the close: the starting policy (the nearly flat baseline) against the operated policy
         const day = (x, c) => CP.grid(x * 24, c) / 90;
         // live sweep: starts when operations begin, resets if the reader scrolls back
         if (deploy > 0.5 && runStart === null) { runStart = t; reached = 0; live = []; }
@@ -137,10 +137,10 @@
           [0, 12, 24].forEach((h) => { cx.textAlign = h === 0 ? 'left' : h === 24 ? 'right' : 'center'; cx.fillText(String(h).padStart(2, '0') + ':00', px(h / 24), Y1 + 8); });
           cx.textAlign = 'left';
           cx.globalAlpha = 0.75 * close; cx.strokeStyle = ink; cx.lineWidth = 1.75; cx.setLineDash([6, 5]); cx.beginPath();
-          for (let i = 0; i <= 160; i++) { const x = i / 160; cx[i ? 'lineTo' : 'moveTo'](px(x), py(day(x, 0))); }
+          for (let i = 0; i <= 160; i++) { const x = i / 160; cx[i ? 'lineTo' : 'moveTo'](px(x), py(first(x))); }
           cx.stroke(); cx.setLineDash([]);
           cx.fillStyle = ink; cx.textBaseline = 'bottom'; cx.textAlign = 'center';
-          cx.fillText('Baseline', px(18.5 / 24), py(day(18.5 / 24, 0)) - 10); cx.textAlign = 'left';
+          cx.fillText('Baseline', px(18.5 / 24), py(first(18.5 / 24)) - 10); cx.textAlign = 'left';
         }
         // uncertainty band, collapsing behind the playhead once live
         cx.save(); cx.beginPath(); cx.rect(X0, Y0, X1 - X0, Y1 - Y0); cx.clip();
