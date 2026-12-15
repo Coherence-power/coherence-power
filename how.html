@@ -94,9 +94,9 @@
         if (deploy < 0.05) { runStart = null; reached = 0; live = []; }
         const head = runStart === null ? 0 : ((t - runStart) * 0.11) % 1;
         if (runStart !== null) reached = Math.max(reached, t - runStart >= 1 / 0.11 ? 1 : head);
-        const learnedAt = (x) => (runStart === null ? 0 : x <= reached ? 1 : 0) * deploy;
+        const learnedAt = (x) => (runStart === null ? 0 : reached >= 1 ? 1 : Math.max(0, Math.min(1, (reached - x) / 0.05))) * deploy;
         const curve = (x) => { const d = first(x) + (designed(x) - first(x)) * design; return d + (observed(x) - designed(x)) * learnedAt(x); };
-        const bandAt = (x) => { const b = 0.24 - 0.15 * design; // model: wide; design: narrower; operations collapse it below return b + (0.02 - b) * learnedAt(x); };
+        const bandAt = (x) => { const b = 0.24 - 0.15 * design; /* model: wide; design: narrower; operations collapse it */ return b + (0.02 - b) * learnedAt(x); };
         cx.clearRect(0, 0, W, H);
         // engineering paper
         cx.globalAlpha = 1; cx.strokeStyle = rule; cx.lineWidth = 1; cx.beginPath();
