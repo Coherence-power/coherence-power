@@ -21,7 +21,6 @@
 <body>
 
 <div class="band">
-  <canvas class="band__night" aria-hidden="true"></canvas>
   <div class="band__grain" aria-hidden="true"></div>
   <header class="nav">
     <div class="container nav__in">
@@ -108,6 +107,8 @@
   </div>
 </footer>
 
+<script src="./vendor/three.min.js"></script>
+<script src="./vendor/vanta.net.min.js"></script>
 <script src="./model.js"></script>
 <script>
 {
@@ -143,97 +144,24 @@
     raf = requestAnimationFrame(step);
   });
 
-  /* The contour field below is adapted from Isobar (github.com/ham7a311/Vitrine), used under this licence:
-
-MIT License
-
-Copyright (c) 2026 Hamza Al-Bulushi
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-  */
-  // the band: the site's load drawn as a contour field, calmer as flexible capacity rises
-  const cv = document.querySelector('.band__night'), cx = cv.getContext('2d'), band = cv.parentElement;
-  const steel = css('--color-contour'), dawnCore = css('--color-dawn-core');
-  const noise = (() => {
-    const perm = new Uint8Array(512); let sd = 7; const rand = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
-    const p = Array.from({ length: 256 }, (_, i) => i).sort(() => rand() - 0.5);
-    for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
-    const gr = new Float32Array(256).map(() => rand()), fade = (t) => t * t * (3 - 2 * t);
-    return (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-      const A = gr[perm[(xi & 255) + perm[yi & 255]]], B = gr[perm[((xi + 1) & 255) + perm[yi & 255]]], C = gr[perm[(xi & 255) + perm[(yi + 1) & 255]]], D = gr[perm[((xi + 1) & 255) + perm[(yi + 1) & 255]]];
-      const u = fade(xf), v = fade(yf); return A + (B - A) * u + (C - A) * v + (A - B - C + D) * u * v; };
-  })();
-  const CELL = 14, LEVELS = 15;
-  let W = 0, H = 0, cols = 0, rows = 0, field = new Float32Array(0);
-  let running = !reduce, visible = true, frame = 0, t = 30, prev = 0, last = 0;
-  const mouse = { x: -1e4, y: -1e4, s: 0, target: 0 };
-  const size = () => { const r = Math.min(devicePixelRatio || 1, 2); W = band.clientWidth; H = band.clientHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0); cols = Math.ceil(W / CELL) + 1; rows = Math.ceil(H / CELL) + 1; field = new Float32Array(cols * rows); };
-  const paint = () => {
-    // as flexible capacity rises, the field settles into one basin: the operating optimum
-    const calm = cur, sc = 0.0028, rough = 0.34 * (1 - 0.9 * calm), fine = 0.12 * (1 - calm);
-    const k = Math.pow(calm, 1.3) * 0.9, ox = W < 720 ? W * 0.86 : W * 0.5, oy = W < 720 ? H * 0.34 : H * 0.2, reach = Math.max(W, H) * 0.7 * (1 + 0.03 * Math.sin(t * 0.4));
-    let lo = Infinity, hi = -Infinity;
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-      const x = i * CELL, y = j * CELL, dx0 = x - ox, dy0 = y - oy;
-      const bowl = Math.min(1, Math.sqrt(dx0 * dx0 + dy0 * dy0) / reach);
-      let v = (noise(x * sc + t * 0.016, y * sc - t * 0.01) * 0.62 + noise(x * sc * 2.1 - t * 0.02, y * sc * 2.1 + 40) * rough + noise(x * sc * 4.3, y * sc * 4.3 + t * 0.03) * fine) * (1 - k) + bowl * k;
-      if (mouse.s > 0.001) { const dx = x - mouse.x, dy = y - mouse.y; v += Math.exp(-(dx * dx + dy * dy) / 9000) * 0.3 * mouse.s; }
-      field[j * cols + i] = v; if (v < lo) lo = v; if (v > hi) hi = v;
-    }
-    cx.clearRect(0, 0, W, H); cx.strokeStyle = steel; cx.lineCap = 'round';
-    for (let L = 1; L < LEVELS; L++) {
-      const iso = lo + ((hi - lo) * L) / LEVELS, major = L % 5 === 0;
-      cx.globalAlpha = (major ? 0.3 : 0.11) + k * 0.06; cx.lineWidth = major ? 1.2 : 0.8; cx.beginPath();
-      for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
-        const A = field[j * cols + i], B = field[j * cols + i + 1], C = field[(j + 1) * cols + i + 1], D = field[(j + 1) * cols + i];
-        const idx = (A > iso ? 8 : 0) | (B > iso ? 4 : 0) | (C > iso ? 2 : 0) | (D > iso ? 1 : 0);
-        if (idx === 0 || idx === 15) continue;
-        const x = i * CELL, y = j * CELL, f = (p, q) => (iso - p) / (q - p || 1e-6);
-        const tp = [x + CELL * f(A, B), y], rt = [x + CELL, y + CELL * f(B, C)], bt = [x + CELL * f(D, C), y + CELL], lf = [x, y + CELL * f(A, D)];
-        const seg = (p, q) => { cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); };
-        switch (idx) { case 1: case 14: seg(lf, bt); break; case 2: case 13: seg(bt, rt); break; case 3: case 12: seg(lf, rt); break; case 4: case 11: seg(tp, rt); break; case 6: case 9: seg(tp, bt); break; case 7: case 8: seg(lf, tp); break; case 5: seg(lf, tp); seg(bt, rt); break; case 10: seg(tp, rt); seg(lf, bt); break; }
-      }
-      cx.stroke();
-    }
-    if (k > 0.05) { // the optimum, lit as the field converges on it
-      const r = 10 + 6 * Math.sin(t * 0.8), g = cx.createRadialGradient(ox, oy, 0, ox, oy, 90);
-      g.addColorStop(0, dawnCore); g.addColorStop(1, 'transparent');
-      cx.globalAlpha = k; cx.fillStyle = g; cx.beginPath(); cx.arc(ox, oy, 90, 0, 6.29); cx.fill();
-      cx.strokeStyle = dawnCore; cx.lineWidth = 1.25; cx.beginPath(); cx.arc(ox, oy, r + 14, 0, 6.29); cx.stroke();
-    }
-    cx.globalAlpha = 1;
-    band.style.setProperty('--dawn', (0.35 + 0.4 * calm).toFixed(3));
+  // the band: your site's assets as a network (Vanta NET). Flexible capacity is how much they coordinate:
+  // at 0% the assets barely link; at 100% they join into one network, and the dawn glow rises.
+  const band = document.querySelector('.band');
+  const linkReach = (c) => 11 + 13 * c;
+  let net = null;
+  const tune = (c) => {
+    band.style.setProperty('--dawn', (0.3 + 0.5 * c).toFixed(3));
+    if (net) net.setOptions({ maxDistance: linkReach(c) });
   };
-  const loop = (now) => {
-    if (!running || !visible) { frame = 0; return; }
-    frame = requestAnimationFrame(loop);
-    mouse.s += (mouse.target - mouse.s) * 0.08;
-    if (now - last < 50) return; // about 20 frames a second is enough for a slow field
-    t += Math.min(0.1, (now - (prev || now)) / 1000) * (1 - 0.5 * cur); prev = now; last = now; paint();
-  };
-  const start = () => { if (!frame && running && visible) { prev = 0; frame = requestAnimationFrame(loop); } };
-  size(); paint();
-  new ResizeObserver(() => { size(); paint(); }).observe(band);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(band);
-  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('pointermove', (e) => { const r = band.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.target = mouse.x >= 0 && mouse.y >= 0 && mouse.x <= r.width && mouse.y <= r.height ? 1 : 0; }, { passive: true });
-  fader.addEventListener('input', () => { if (!frame) setTimeout(paint, 450); });
-  start();
+  const hex = (v) => parseInt(getComputedStyle(document.documentElement).getPropertyValue(v).trim().replace('#', ''), 16);
+  if (!reduce && window.VANTA && window.THREE) {
+    try {
+      net = VANTA.NET({ el: band, THREE, mouseControls: true, touchControls: false, gyroControls: false, scale: 1, scaleMobile: 1,
+        color: hex('--net-line'), backgroundColor: hex('--net-ground'), backgroundAlpha: 0, points: 9, spacing: 17, maxDistance: linkReach(cur), showDots: true });
+    } catch (e) { net = null; } // no WebGL: the band stays a still gradient
+  }
+  tune(cur);
+  fader.addEventListener('input', () => tune(fader.value / 100));
 
   // the menu: opens below its button, closes on Escape, outside clicks and link clicks
   const mb = document.querySelector('.menu__btn'), ml = document.getElementById('site-menu');

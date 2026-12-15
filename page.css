@@ -1,5 +1,5 @@
 /* Hallmark · shape: Narrative Workflow · genre: atmospheric · theme: Ribbon (deal 3/3, seed coherence-power-pre-launch-engineering-ef6c·7bbf2421·2026-12-15·r0) · job: sign up · draw: 218ba4
- * hero: Stage, the head over a full-width instrument, on a contour field of the site's load after Isobar by ham7a311 (21st, MIT) · nav: edge-aligned · footer: one line · imagery: the product · signature: a sample site's day in which flexible capacity pulls process load, on-site generation and storage out of the peak · ribbon: dawn, the night drawn on the band
+ * hero: Stage, the head over a full-width instrument, on a Vanta NET network of the site's assets whose links grow with flexible capacity · nav: edge-aligned · footer: one line · imagery: the product · signature: a sample site's day in which flexible capacity pulls process load, on-site generation and storage out of the peak · ribbon: dawn, the night drawn on the band
  * axes: light/grotesk-sans/chromatic-teal · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, cut the glass card, the grain on paper, the repeated sticky split and the count-up so the band and the chart carry the page */
 /* Hallmark · dismissed 77 · the founder set the sections: hero, pilot results, how it works, apply and footer */
@@ -13,7 +13,7 @@
 @import url("./base.css");
 
 :root {
-  --color-band: oklch(16.5% 0.012 235); --color-dawn: oklch(58% 0.12 58 / 0.55); --color-contour: oklch(82% 0.02 225); --color-dawn-core: oklch(84% 0.1 70); --color-band-ink-2: oklch(82% 0.015 230); --color-band-rule: oklch(94% 0.012 85 / 0.16);
+  --color-band: oklch(16.5% 0.012 235); --color-dawn: oklch(58% 0.12 58 / 0.55); --color-contour: oklch(82% 0.02 225); --net-line: #3d6f6a; --net-ground: #14171a; --color-dawn-core: oklch(84% 0.1 70); --color-band-ink-2: oklch(82% 0.015 230); --color-band-rule: oklch(94% 0.012 85 / 0.16);
   --color-bed: oklch(12% 0.01 235); --color-sun: oklch(84% 0.09 78); --color-store: oklch(82% 0.075 180); --color-peak: oklch(94% 0.012 85 / 0.06);
     --color-disabled: oklch(86% 0.01 82); --color-disabled-ink: oklch(52% 0.01 82);
   --hi-light: inset 0 1px 0 oklch(100% 0 0 / 0.3);
@@ -41,8 +41,8 @@ p { color: var(--color-muted); font-size: 1.0625rem; line-height: 1.6; }
 /* the band: the hour drawn as light, nav and hero on it */
 .band { --color-accent: var(--color-band-ink); --color-accent-ink: var(--color-band); --dawn: 0.55; position: relative; isolation: isolate; color: var(--color-band-ink); background: var(--color-band); }
 .band::before { content: ""; position: absolute; inset: auto 0 0 0; height: 80%; z-index: -2; background: radial-gradient(55% 70% at 72% 100%, var(--color-dawn), transparent 72%); opacity: var(--dawn); transition: opacity var(--dur-long) var(--ease-in-out); pointer-events: none; }
-.band__night { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
 .bed { position: relative; }
+.band > .vanta-canvas { z-index: -1 !important; }
 .band__grain { position: absolute; inset: 0; z-index: -1; background-image: var(--grain); background-size: 160px; mix-blend-mode: soft-light; opacity: 0.4; pointer-events: none; }
 .band :focus-visible { outline-color: var(--color-band-ink); }
 .nav__in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 80px; }
