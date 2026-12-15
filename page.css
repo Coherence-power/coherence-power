@@ -4,7 +4,7 @@
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, cut the glass card, the grain on paper, the repeated sticky split and the count-up so the band and the chart carry the page */
 /* Hallmark · dismissed 77 · the founder set the sections: hero, pilot results, how it works, apply and footer */
 /* Hallmark · dismissed 18 · the founder asked for the contour field to always run with no pause control; it still stops off screen and under reduced motion */
-/* Hallmark · dismissed 58 · the team bios are the founders’ own words, three people on one screen */
+/* Hallmark · dismissed 58 · the research line and the team bios are the founders’ own words, set where they asked, so the screen across how it works and team runs past 80 */
 /* Hallmark · dismissed 40 · the disabled button is a non-interactive state, exempt from text contrast, and still differs in fill, ink and cursor */
 @import url("./fonts.css");
 @import url("./tokens.css");
@@ -118,6 +118,9 @@ p { color: var(--color-muted); font-size: 1.0625rem; line-height: 1.6; }
 .pay { margin-top: var(--space-2xl); font: 400 var(--text-section)/1.1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-accent); max-width: 24ch; }
 @media (max-width: 48rem) { .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
 
+.basis { margin-top: var(--space-lg); max-width: 60ch; }
+.basis a { color: var(--color-ink); }
+.basis a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .team { border-top: var(--rule-hair) solid var(--color-rule); }
 .people { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-ink); }
 .people li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-sm) var(--space-2xl); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
