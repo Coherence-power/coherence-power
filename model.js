@@ -24,16 +24,14 @@
     const path = (f) => { let d = ''; for (let h = 0; h <= 24; h += 0.5) d += (h ? 'L' : 'M') + X(h).toFixed(1) + ' ' + Y(f(h)).toFixed(1); return d; };
     const small = W < 560;
     const ticks = (small ? [0, 12, 24] : [0, 6, 12, 18, 24]).map((h) => `<text x="${X(h).toFixed(1)}" y="${H - 10}" text-anchor="${h === 0 ? 'start' : h === 24 ? 'end' : 'middle'}">${String(h).padStart(2, '0')}:00</text>`).join('');
-    const gp = peakOf((h) => gen(h, c));
-    const gh = gp - 1.8, gx = X(gh), gy = Y(gen(gh, c));
     return `<rect class="peak" x="${X(16).toFixed(1)}" y="${top - 12}" width="${(X(21) - X(16)).toFixed(1)}" height="${(base - top + 12).toFixed(1)}"/>`
-      + `<text class="t-peak" x="${X(18.5).toFixed(1)}" y="${(top + 4).toFixed(1)}" text-anchor="middle">Peak tariff</text>`
+      + `<text class="t-peak" x="${X(18.5).toFixed(1)}" y="${(top + 4).toFixed(1)}" text-anchor="middle">Peak energy price</text>`
       + `<line class="zero" x1="${L}" y1="${Y(0).toFixed(1)}" x2="${R}" y2="${Y(0).toFixed(1)}"/>`
       + `<line class="axis" x1="${L}" y1="${base}" x2="${R}" y2="${base}"/>` + ticks
       + `<path class="s-gen" d="${path((h) => gen(h, c))}"/><path class="s-proc" d="${path((h) => proc(h, c))}"/><path class="s-store" d="${path((h) => store(h, c))}"/>`
       + `<text class="t-proc" x="${L}" y="${(Y(proc(0.5, c)) - 10).toFixed(1)}">Process load</text>`
-      + `<text class="t-gen" x="${(gx - 6).toFixed(1)}" y="${(gy - 10).toFixed(1)}" text-anchor="end">On-site generation</text>`
-      + `<text class="t-store" x="${X(4).toFixed(1)}" y="${(Y(0) + 17).toFixed(1)}" text-anchor="middle">Storage</text>`;
+      + `<text class="t-gen" x="${L}" y="${(Y(Math.max(gen(0.5, c), 0)) - 10).toFixed(1)}">On-site generation</text>`
+      + `<text class="t-store" x="${L}" y="${(Y(0) + 18).toFixed(1)}">Storage</text>`;
   };
   root.CP = { proc, gen, store, grid, share, billedMW, svg };
 })(typeof window !== 'undefined' ? window : globalThis);
