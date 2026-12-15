@@ -21,14 +21,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Inject Formspree form ID
-        env:
-          FORM_ID: ${{ secrets.FORMSPREE_FORM_ID }}
+      - name: Assemble the site
         run: |
-          test -n "$FORM_ID" || { echo "FORMSPREE_FORM_ID secret is not set"; exit 1; }
           mkdir _dist
           cp -r index.html how.html team.html 404.html page.css tokens.css base.css fonts.css model.js fonts vendor CNAME robots.txt sitemap.xml assets _dist/
-          sed -i "s/YOUR_FORM_ID/${FORM_ID}/g" _dist/index.html
+      - name: Version the stylesheets and scripts
+        # each deploy gets new URLs for its CSS and JS, so a browser never pairs a new page with a cached old stylesheet
+        run: |
+          V="${GITHUB_SHA::7}"
+          sed -i -E "s#(href|src)=\"\./([^\"?]+\.(css|js))\"#\1=\"./\2?v=${V}\"#g" _dist/*.html
+          sed -i -E "s#@import url\(\"\./([^\"?]+\.css)\"\)#@import url(\"./\1?v=${V}\")#g" _dist/page.css
+          grep -c "?v=${V}" _dist/*.html _dist/page.css
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

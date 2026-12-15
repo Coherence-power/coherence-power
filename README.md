@@ -16,7 +16,7 @@ Pre-launch site for Coherence Power: a landing page whose action is "Apply for e
 
 ## Apply for early access
 
-The form (name and work email) posts to Formspree. The form ID comes from the `FORMSPREE_FORM_ID` repo secret and is injected into `index.html` by the deploy workflow; the page uses the same secret as the previous "Book a demo" form, so submissions land in the same Formspree form. When previewing locally the ID is still the placeholder and the form says that nothing was sent.
+Book a demo is a plain email link to demo@coherencepower.com. The site collects no personal information: no forms, cookies, analytics or browser storage, and fonts and scripts are self-hosted.
 
 ## Preview locally
 
