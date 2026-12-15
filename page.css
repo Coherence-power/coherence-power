@@ -17,7 +17,7 @@
   --color-band: oklch(16.5% 0.012 235); --color-dawn: oklch(58% 0.12 58 / 0.55); --color-contour: oklch(82% 0.02 225); --net-line: #3d6f6a; --net-ground: #14171a; --color-dawn-core: oklch(84% 0.1 70); --color-band-ink-2: oklch(82% 0.015 230); --color-band-rule: oklch(94% 0.012 85 / 0.16);
   --color-bed: oklch(12% 0.01 235); --color-sun: oklch(84% 0.09 78); --color-store: oklch(82% 0.075 180); --color-peak: oklch(94% 0.012 85 / 0.06);
     --color-disabled: oklch(86% 0.01 82); --color-disabled-ink: oklch(52% 0.01 82);
-  --hi-light: inset 0 1px 0 oklch(100% 0 0 / 0.3); --shadow-thumb: 0 2px 8px oklch(0% 0 0 / 0.45); --shadow-text: 0 1px 2px oklch(0% 0 0 / 0.5); --shadow-lift: 0 2px 6px oklch(20% 0.02 80 / 0.08), 0 18px 36px -14px oklch(20% 0.02 80 / 0.28);
+  --hi-light: inset 0 1px 0 oklch(100% 0 0 / 0.3); --shadow-thumb: 0 2px 8px oklch(0% 0 0 / 0.45); --shadow-text: 0 1px 2px oklch(0% 0 0 / 0.5); --shadow-lift: 0 1px 4px oklch(20% 0.02 80 / 0.08), 0 4px 28px oklch(20% 0.02 80 / 0.16);
   --bed-inset: inset 0 2px 6px oklch(0% 0 0 / 0.35), inset 0 -1px 0 oklch(100% 0 0 / 0.05);
   
 }
@@ -198,7 +198,10 @@ body.dark .foot__row { color: var(--color-band-ink-2); }
 .card__in:hover { color: var(--color-ink); }
 .card__in:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .card__bio { margin: 0; padding: 0 var(--space-lg) var(--space-lg); color: var(--color-ink-2); }
-.cards.is-live .card__bio { position: absolute; z-index: 3; inset: 0 0 auto 0; aspect-ratio: 1; display: grid; align-content: end; padding: var(--space-lg); background: linear-gradient(to top, color-mix(in oklab, var(--color-bed) 90%, transparent) 0%, color-mix(in oklab, var(--color-bed) 78%, transparent) 55%, color-mix(in oklab, var(--color-bed) 55%, transparent) 100%); /* the photo shows through, and a long bio stays legible to the top */ text-shadow: var(--shadow-text); color: var(--color-band-ink); font-size: var(--text-md); line-height: 1.45; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity var(--dur-short, 240ms) var(--ease-out), transform var(--dur-short, 240ms) var(--ease-out); }
+/* the bio shares the photo's grid cell, so it covers exactly the photo in every browser (an absolute box with aspect-ratio shrinks in Safari) */
+.cards.is-live .card__photo { grid-row: 1; grid-column: 1; }
+.cards.is-live .card__row { grid-row: 2; grid-column: 1; }
+.cards.is-live .card__bio { grid-row: 1; grid-column: 1; position: relative; z-index: 3; align-self: stretch; min-height: 0; overflow: hidden; display: grid; align-content: end; padding: var(--space-lg); background: linear-gradient(to top, color-mix(in oklab, var(--color-bed) 90%, transparent) 0%, color-mix(in oklab, var(--color-bed) 78%, transparent) 55%, color-mix(in oklab, var(--color-bed) 55%, transparent) 100%); /* the photo shows through, and a long bio stays legible to the top */ text-shadow: var(--shadow-text); color: var(--color-band-ink); font-size: var(--text-md); line-height: 1.45; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity var(--dur-short, 240ms) var(--ease-out), transform var(--dur-short, 240ms) var(--ease-out); }
 .cards.is-live .card:hover { transform: translateY(-2px); }
 .cards.is-live .card.is-open { z-index: 1; transform: translateY(-8px) scale(1.03); box-shadow: var(--shadow-lift); border-color: transparent; }
 .cards.is-live .card.is-open .card__bio { opacity: 1; transform: none; }
