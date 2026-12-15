@@ -16,9 +16,9 @@
   --color-band: oklch(16.5% 0.012 235); --color-dawn: oklch(58% 0.12 58 / 0.55); --color-contour: oklch(82% 0.02 225); --net-line: #3d6f6a; --net-ground: #14171a; --color-dawn-core: oklch(84% 0.1 70); --color-band-ink-2: oklch(82% 0.015 230); --color-band-rule: oklch(94% 0.012 85 / 0.16);
   --color-bed: oklch(12% 0.01 235); --color-sun: oklch(84% 0.09 78); --color-store: oklch(82% 0.075 180); --color-peak: oklch(94% 0.012 85 / 0.06);
     --color-disabled: oklch(86% 0.01 82); --color-disabled-ink: oklch(52% 0.01 82);
-  --hi-light: inset 0 1px 0 oklch(100% 0 0 / 0.3);
+  --hi-light: inset 0 1px 0 oklch(100% 0 0 / 0.3); --shadow-thumb: 0 2px 8px oklch(0% 0 0 / 0.45);
   --bed-inset: inset 0 2px 6px oklch(0% 0 0 / 0.35), inset 0 -1px 0 oklch(100% 0 0 / 0.05);
-  --metal-band-hi: oklch(62% 0.02 195); --metal-band-lo: oklch(38% 0.03 195);
+  
 }
 
 p { color: var(--color-muted); font-size: 1.0625rem; line-height: 1.6; }
@@ -99,13 +99,15 @@ p { color: var(--color-muted); font-size: 1.0625rem; line-height: 1.6; }
 @media (max-width: 40rem) { .controls { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
 
 /* the fader: a real range input, machined */
-.fader { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; }
-.fader::-webkit-slider-runnable-track { height: 6px; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--color-store) var(--fill, 50%), var(--color-bed) var(--fill, 50%)); box-shadow: var(--bed-inset); }
-.fader::-moz-range-track { height: 6px; border-radius: var(--radius-pill); background: var(--color-bed); box-shadow: var(--bed-inset); }
-.fader::-moz-range-progress { height: 6px; border-radius: var(--radius-pill); background: var(--color-store); }
-.fader::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 36px; margin-top: calc(var(--space-md) * -1 + 1px); border-radius: var(--radius-part); border: var(--rule-hair) solid var(--color-band-rule); background: repeating-linear-gradient(90deg, transparent 0 3px, var(--color-bed) 3px 4px), linear-gradient(var(--metal-band-hi), var(--metal-band-lo)); box-shadow: var(--edge-light), var(--shadow-part); }
-.fader::-moz-range-thumb { width: 26px; height: 36px; border-radius: var(--radius-part); border: var(--rule-hair) solid var(--color-band-rule); background: repeating-linear-gradient(90deg, transparent 0 3px, var(--color-bed) 3px 4px), linear-gradient(var(--metal-band-hi), var(--metal-band-lo)); box-shadow: var(--edge-light), var(--shadow-part); }
-.fader:focus-visible { outline: 2px solid var(--color-band-ink); outline-offset: 4px; border-radius: var(--radius-part); }
+.fader { --thumb: 24px; --rail: 4px; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; }
+.fader::-webkit-slider-runnable-track { height: var(--rail); border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--color-store) var(--fill, 0%), var(--color-band-rule) var(--fill, 0%)); }
+.fader::-moz-range-track { height: var(--rail); border-radius: var(--radius-pill); background: var(--color-band-rule); }
+.fader::-moz-range-progress { height: var(--rail); border-radius: var(--radius-pill); background: var(--color-store); }
+.fader::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: var(--thumb); margin-top: calc((var(--rail) - var(--thumb)) / 2); border: 0; border-radius: 50%; background: var(--color-band-ink); box-shadow: var(--shadow-thumb); transition: transform var(--dur-micro) var(--ease-out); }
+.fader::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border: 0; border-radius: 50%; background: var(--color-band-ink); box-shadow: var(--shadow-thumb); transition: transform var(--dur-micro) var(--ease-out); }
+.fader:active::-webkit-slider-thumb { transform: scale(1.15); }
+.fader:active::-moz-range-thumb { transform: scale(1.15); }
+.fader:focus-visible { outline: 2px solid var(--color-store); outline-offset: 4px; border-radius: var(--radius-pill); }
 
 
 
