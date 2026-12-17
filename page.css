@@ -50,7 +50,9 @@ p { color: var(--color-muted); font-size: 1.0625rem; line-height: 1.6; }
 .band__grain { position: absolute; inset: 0; z-index: -1; background-image: var(--grain); background-size: 160px; mix-blend-mode: soft-light; opacity: 0.4; pointer-events: none; }
 .band :focus-visible { outline-color: var(--color-band-ink); }
 .nav__in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 80px; }
-.wordmark { white-space: nowrap; font: 500 var(--text-lg)/1 var(--font-display); letter-spacing: -0.02em; color: var(--color-band-ink); text-decoration: none; }
+.wordmark { display: inline-flex; align-items: center; gap: var(--space-xs); white-space: nowrap; font: 500 var(--text-lg)/1 var(--font-display); letter-spacing: -0.02em; color: var(--color-band-ink); text-decoration: none; }
+.wordmark img { height: 1.75em; width: auto; }
+@media (max-width: 28rem) { .wordmark img { display: none; } } /* on phones the mark would push the name under the buttons */
 .nav__links { display: flex; align-items: center; gap: var(--space-lg); }
 .menu { position: relative; }
 .menu__btn { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-band-rule); border-radius: var(--radius-pill); background: transparent; color: var(--color-band-ink); font: 500 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out); }
