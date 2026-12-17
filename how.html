@@ -16,7 +16,7 @@
 <div class="band">
   <header class="nav">
     <div class="container nav__in">
-      <a class="wordmark" href="index.html"><img src="assets/logo/coherence-power-mark-full-colour-on-dark.svg" alt="" width="53" height="28">Coherence Power</a>
+      <a class="wordmark" href="index.html"><img src="assets/logo/coherence-power-mark-full-colour-on-dark.svg" alt="" width="53" height="28"><span class="wordmark__name">Coherence Power</span></a>
       <nav class="nav__links" aria-label="Main">
         <a class="btn btn--small" href="mailto:demo@coherencepower.com?subject=Demo%20request">Book a demo</a>
         <div class="menu">
@@ -139,7 +139,7 @@
         // the close: peak price window and the baseline day
         if (close > 0.01) {
           cx.globalAlpha = 0.1 * close; cx.fillStyle = sun; cx.fillRect(px(16 / 24), Y0, px(21 / 24) - px(16 / 24), Y1 - Y0);
-          cx.globalAlpha = 0.9 * close; cx.fillStyle = sun; cx.font = '500 13px 'Nunito Sans', sans-serif'; cx.textBaseline = 'top'; cx.textAlign = 'center';
+          cx.globalAlpha = 0.9 * close; cx.fillStyle = sun; cx.font = '500 13px "Nunito Sans", sans-serif'; cx.textBaseline = 'top'; cx.textAlign = 'center';
           cx.fillText('Peak price', px(18.5 / 24), Y0 + 8); cx.textAlign = 'left';
           cx.globalAlpha = 0.7 * close; cx.fillStyle = ink; cx.textBaseline = 'top';
           [0, 12, 24].forEach((h) => { cx.textAlign = h === 0 ? 'left' : h === 24 ? 'right' : 'center'; cx.fillText(String(h).padStart(2, '0') + ':00', px(h / 24), Y1 + 8); });
@@ -182,7 +182,7 @@
         if (runStart !== null) {
           cx.globalAlpha = deploy * (1 - close) * 0.6; cx.strokeStyle = ink; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(px(head), Y0); cx.lineTo(px(head), Y1); cx.stroke();
         }
-        cx.globalAlpha = 0.85; cx.fillStyle = ink; cx.font = '500 13px 'Nunito Sans', sans-serif'; cx.textBaseline = 'bottom'; cx.textAlign = 'left';
+        cx.globalAlpha = 0.85; cx.fillStyle = ink; cx.font = '500 13px "Nunito Sans", sans-serif'; cx.textBaseline = 'bottom'; cx.textAlign = 'left';
         cx.fillText('Facility aggregate power', X0, Y0 - 8);
         cx.globalAlpha = 1;
       };
